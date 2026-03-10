@@ -92,6 +92,8 @@ function renderFeedItemContent(item: FeedItem) {
     case "deduction": return <DeductionCard item={mixed} />;
     case "painting": return <PaintingQuizCard item={mixed} />;
     case "novel": return <NovelQuizCard item={mixed} />;
+    case "hieroglyph": return <HieroglyphLearnCard item={mixed} />;
+    case "hieroglyphQuiz": return <HieroglyphQuizCard item={mixed} />;
     default: return null;
   }
 }
