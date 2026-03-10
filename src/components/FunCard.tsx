@@ -641,10 +641,12 @@ function TodaysColor() {
 // ====== 16. ICE MELTING ======
 function IceMelting() {
   const [taps, setTaps] = useState(0);
+  const [retries, setRetries] = useState(0);
   const maxTaps = 20;
   const progress = Math.min(taps / maxTaps, 1);
   const iceEmojis = ["🧊", "🧊", "🧊", "💧", "💧", "💦"];
   const currentEmoji = iceEmojis[Math.min(Math.floor(progress * iceEmojis.length), iceEmojis.length - 1)];
+  const reset = () => { setTaps(0); setRetries(r => r + 1); };
 
   return (
     <FunWrapper emoji="🧊" label="얼음 녹이기">
@@ -664,7 +666,7 @@ function IceMelting() {
             <div className="text-5xl mb-2">💧</div>
             <p className="text-sm font-bold text-foreground mb-1">녹았습니다!</p>
             <p className="text-xs text-muted-foreground">축하합니다. 물이 되었습니다. 이제 어쩌죠?</p>
-            <button onClick={() => setTaps(0)} className="mt-3 text-[10px] text-primary/60 active:text-primary">다시 얼리기 (왜?)</button>
+            <RetryButton retriesUsed={retries} onRetry={reset} label="다시 얼리기 (왜?)" />
           </div>
         )}
       </div>
