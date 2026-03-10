@@ -215,8 +215,8 @@ const Index = () => {
   }, [loadMore, loading]);
 
   const handleSwipeLeft = (item: FeedItem) => {
-    if (item.kind === "review") return;
-    addToTrash({ uid: item.uid, kind: item.kind === "reshow" ? "fact" : item.kind, data: item.data });
+    if (item.kind === "review" || item.kind === "fun") return;
+    addToTrash({ uid: item.uid, kind: item.kind === "reshow" ? "fact" : item.kind, data: item.data as Fact | MixedContent });
   };
 
   return (
