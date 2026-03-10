@@ -234,7 +234,7 @@ const Index = () => {
                   {renderFeedItemContent(item)}
                 </SwipeableCard>
               )}
-              {(index + 1) % 70 === 0 && <SupportCard />}
+              {index === 5 && <SupportCard />}
             </div>
           );
         })}
