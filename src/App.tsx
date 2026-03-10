@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -5,6 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { WikiProvider } from "@/contexts/WikiContext";
 import { useTrash } from "@/hooks/useTrash";
+import { NicknameScreen, getNickname } from "@/components/NicknameScreen";
 import Index from "./pages/Index.tsx";
 import TrashPage from "./pages/Trash.tsx";
 import NotFound from "./pages/NotFound.tsx";
@@ -32,18 +34,32 @@ function AppRoutes() {
   );
 }
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <WikiProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <AppRoutes />
-        </BrowserRouter>
-      </WikiProvider>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+const App = () => {
+  const [nickname, setNickname] = useState<string | null>(getNickname);
+
+  if (!nickname) {
+    return (
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <NicknameScreen onComplete={(name) => setNickname(name)} />
+        </TooltipProvider>
+      </QueryClientProvider>
+    );
+  }
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <WikiProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            <AppRoutes />
+          </BrowserRouter>
+        </WikiProvider>
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+};
 
 export default App;
