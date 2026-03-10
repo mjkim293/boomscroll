@@ -3,10 +3,33 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { useTrash } from "@/hooks/useTrash";
 import Index from "./pages/Index.tsx";
+import TrashPage from "./pages/Trash.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
+
+function AppRoutes() {
+  const { trash, restoreFromTrash, clearTrash } = useTrash();
+
+  return (
+    <Routes>
+      <Route path="/" element={<Index />} />
+      <Route
+        path="/trash"
+        element={
+          <TrashPage
+            trash={trash}
+            onRestore={restoreFromTrash}
+            onClear={clearTrash}
+          />
+        }
+      />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+}
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -14,11 +37,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <AppRoutes />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

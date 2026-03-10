@@ -12,8 +12,10 @@ import { SequentialTapGame } from "@/components/SequentialTapGame";
 import { ReactionSpeedGame } from "@/components/ReactionSpeedGame";
 import { SimonGame } from "@/components/SimonGame";
 import { StroopGame } from "@/components/StroopGame";
+import { SwipeableCard } from "@/components/SwipeableCard";
 import { facts, Category, Fact } from "@/data/facts";
 import { allMixedContent, MixedContent } from "@/data/mixed-content";
+import { useTrash } from "@/hooks/useTrash";
 
 type FeedItem =
   | { kind: "fact"; data: Fact; uid: string }
@@ -28,9 +30,6 @@ function shuffleArray<T>(arr: T[]): T[] {
   return shuffled;
 }
 
-const BATCH_SIZE = 10;
-
-/** Generate a batch: ~60% facts, ~40% mixed content, interleaved */
 function generateBatch(
   sourceFacts: Fact[],
   mixedPool: MixedContent[],
@@ -39,15 +38,9 @@ function generateBatch(
 ): FeedItem[] {
   const factCount = 6;
   const mixedCount = 4;
-
   const shuffledFacts = shuffleArray(sourceFacts).slice(0, factCount);
-  const shuffledMixed = shuffleArray(
-    categoryFilter === "all" ? mixedPool : mixedPool
-  ).slice(0, mixedCount);
-
+  const shuffledMixed = shuffleArray(mixedPool).slice(0, mixedCount);
   const items: FeedItem[] = [];
-
-  // Interleave: 2 facts, 1 mixed, repeat
   let fi = 0, mi = 0;
   while (fi < shuffledFacts.length || mi < shuffledMixed.length) {
     if (fi < shuffledFacts.length) {
@@ -63,43 +56,33 @@ function generateBatch(
       mi++;
     }
   }
-
   return items;
 }
 
-function renderFeedItem(item: FeedItem) {
+function renderFeedItemContent(item: FeedItem) {
   if (item.kind === "fact") {
-    return <FactCard key={item.uid} fact={item.data} />;
+    return <FactCard fact={item.data} />;
   }
-
   const mixed = item.data;
   switch (mixed.type) {
-    case "quiz":
-      return <QuizCard key={item.uid} item={mixed} />;
-    case "quote":
-      return <QuoteCard key={item.uid} item={mixed} />;
-    case "realorfake":
-      return <RealOrFakeCard key={item.uid} item={mixed} />;
-    case "vocab":
-      return <VocabCard key={item.uid} item={mixed} />;
-    case "thought":
-      return <ThoughtCard key={item.uid} item={mixed} />;
-    case "darkhumor":
-      return <DarkHumorCard key={item.uid} item={mixed} />;
-    case "mystical":
-      return <MysticalCard key={item.uid} item={mixed} />;
+    case "quiz": return <QuizCard item={mixed} />;
+    case "quote": return <QuoteCard item={mixed} />;
+    case "realorfake": return <RealOrFakeCard item={mixed} />;
+    case "vocab": return <VocabCard item={mixed} />;
+    case "thought": return <ThoughtCard item={mixed} />;
+    case "darkhumor": return <DarkHumorCard item={mixed} />;
+    case "mystical": return <MysticalCard item={mixed} />;
     case "game":
       if (mixed.type === "game") {
         switch (mixed.gameType) {
-          case "sequential": return <SequentialTapGame key={item.uid} />;
-          case "reaction": return <ReactionSpeedGame key={item.uid} />;
-          case "simon": return <SimonGame key={item.uid} />;
-          case "stroop": return <StroopGame key={item.uid} />;
+          case "sequential": return <SequentialTapGame />;
+          case "reaction": return <ReactionSpeedGame />;
+          case "simon": return <SimonGame />;
+          case "stroop": return <StroopGame />;
         }
       }
       return null;
-    default:
-      return null;
+    default: return null;
   }
 }
 
@@ -111,6 +94,7 @@ const Index = () => {
   const [loading, setLoading] = useState(false);
   const loaderRef = useRef<HTMLDivElement>(null);
   const batchCounter = useRef(1);
+  const { addToTrash, trash } = useTrash();
 
   const loadMore = useCallback(() => {
     setLoading(true);
@@ -123,33 +107,40 @@ const Index = () => {
     }, 300);
   }, [activeCategory]);
 
-  // Reset when category changes
   useEffect(() => {
     const sourceFacts = activeCategory === "all" ? facts : facts.filter(f => f.category === activeCategory);
     batchCounter.current = 1;
     setFeed(generateBatch(sourceFacts, allMixedContent, 0, activeCategory));
   }, [activeCategory]);
 
-  // Intersection Observer for infinite scroll
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting && !loading) {
-          loadMore();
-        }
+        if (entries[0].isIntersecting && !loading) loadMore();
       },
       { threshold: 0.1 }
     );
-
     if (loaderRef.current) observer.observe(loaderRef.current);
     return () => observer.disconnect();
   }, [loadMore, loading]);
 
+  const handleSwipeLeft = (item: FeedItem) => {
+    addToTrash({ uid: item.uid, kind: item.kind, data: item.data });
+  };
+
   return (
     <div className="min-h-screen bg-background">
-      <FeedHeader activeCategory={activeCategory} onCategoryChange={setActiveCategory} />
-      <main className="max-w-xl mx-auto">
-        {feed.map((item) => renderFeedItem(item))}
+      <FeedHeader
+        activeCategory={activeCategory}
+        onCategoryChange={setActiveCategory}
+        trashCount={trash.length}
+      />
+      <main className="w-full">
+        {feed.map((item) => (
+          <SwipeableCard key={item.uid} onSwipeLeft={() => handleSwipeLeft(item)}>
+            {renderFeedItemContent(item)}
+          </SwipeableCard>
+        ))}
         <div ref={loaderRef} className="py-8 text-center text-sm text-muted-foreground">
           {loading ? (
             <span className="animate-pulse">새로운 콘텐츠를 불러오는 중... 🧠</span>
