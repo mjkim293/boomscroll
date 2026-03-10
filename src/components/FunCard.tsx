@@ -3,7 +3,35 @@ import { cn } from "@/lib/utils";
 import type { FunCardType } from "@/hooks/useFunCards";
 import { getLevelForPoints } from "@/hooks/useDevAffinity";
 
-// ====== SHARED WRAPPER ======
+const MAX_RETRIES = 3;
+
+const exhaustedMessages = [
+  "재밌지요? 😏 다음에 또 마주치면 그때 또 합시다",
+  "오늘은 여기까지! 우연히 또 만나면 그때 또 놀아요 👋",
+  "3번이면 충분해요. 다음 만남을 기약하며... ✨",
+  "인연이 되면 또 만날 거예요. 스크롤을 계속하세요 🫡",
+  "이 카드도 쉬어야 합니다. 다음에 봐요! 😴",
+];
+
+function getExhaustedMsg() {
+  return exhaustedMessages[Math.floor(Math.random() * exhaustedMessages.length)];
+}
+
+function RetryButton({ retriesUsed, onRetry, label }: { retriesUsed: number; onRetry: () => void; label: string }) {
+  if (retriesUsed >= MAX_RETRIES) {
+    return (
+      <p className="mt-3 text-[10px] text-muted-foreground/70 italic animate-fade-in">
+        {getExhaustedMsg()}
+      </p>
+    );
+  }
+  return (
+    <button onClick={onRetry} className="mt-3 text-[10px] text-primary/60 active:text-primary">
+      {label} ({MAX_RETRIES - retriesUsed}회 남음)
+    </button>
+  );
+}
+
 function FunWrapper({ emoji, label, children }: { emoji: string; label: string; children: React.ReactNode }) {
   return (
     <article className="border-b border-border px-4 py-5 bg-gradient-to-br from-accent/5 to-secondary/10">
