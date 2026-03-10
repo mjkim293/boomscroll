@@ -72,6 +72,31 @@ export function FactCard({ fact }: { fact: Fact }) {
                         <span className="underline underline-offset-2">{fact.sourceLabel || "자세히 읽기"}</span>
                       </button>
                     )}
+
+                    {fact.book && (
+                      <div className="flex items-start gap-2.5 bg-secondary/30 border border-border/50 rounded-lg px-3 py-2.5">
+                        <BookOpen className="w-4 h-4 text-accent shrink-0 mt-0.5" />
+                        <div className="flex-1 min-w-0">
+                          <p className="text-xs font-medium text-foreground leading-snug">
+                            📚 {fact.book.title}
+                          </p>
+                          <p className="text-[10px] text-muted-foreground mt-0.5">
+                            {fact.book.author}
+                          </p>
+                          <p className="text-[10px] text-muted-foreground/70 mt-1 leading-relaxed">
+                            {fact.book.description}
+                          </p>
+                          {fact.book.affiliateUrl && (
+                            <button
+                              onClick={() => window.open(fact.book!.affiliateUrl, "_blank")}
+                              className="mt-1.5 text-[10px] text-accent active:text-accent/70 underline underline-offset-2"
+                            >
+                              이 책 보러가기 →
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
