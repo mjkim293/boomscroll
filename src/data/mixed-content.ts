@@ -225,4 +225,6 @@ export const allMixedContent: MixedContent[] = [
   ...darkHumors,
   ...mysticals,
   ...games,
+  ...allMinorContent,
+  ...deductions,
 ];
