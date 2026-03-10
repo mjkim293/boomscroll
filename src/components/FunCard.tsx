@@ -1068,7 +1068,7 @@ function DevVote() {
 }
 
 // ====== EXPORT ======
-export function FunCard({ type }: { type: FunCardType }) {
+export function FunCard({ type, affinityLevel }: { type: FunCardType; affinityLevel?: number }) {
   switch (type) {
     case "meal": return <MealRoulette />;
     case "magic8": return <Magic8Ball />;
@@ -1090,7 +1090,7 @@ export function FunCard({ type }: { type: FunCardType }) {
     case "conspiracy": return <ConspiracyTheory />;
     case "pickup": return <NerdyPickupLine />;
     case "debate": return <AbsurdDebate />;
-    case "devtmi": return <DevTMI />;
+    case "devtmi": return <DevTMI affinityLevel={affinityLevel ?? 0} />;
     case "devquiz": return <DevQuiz />;
     case "devfeedback": return <DevFeedback />;
     case "devvote": return <DevVote />;
