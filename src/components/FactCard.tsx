@@ -1,7 +1,8 @@
 import { Fact, categoryLabels } from "@/data/facts";
-import { Heart, Share2, Bookmark } from "lucide-react";
+import { Heart, Share2, Bookmark, ChevronDown, ExternalLink } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { InAppBrowser } from "@/components/InAppBrowser";
 
 const categoryColorMap: Record<string, string> = {
   science: "bg-category-science/15 text-category-science border-category-science/30",
@@ -16,70 +17,113 @@ export function FactCard({ fact }: { fact: Fact }) {
   const [liked, setLiked] = useState(false);
   const [saved, setSaved] = useState(false);
   const [likeCount, setLikeCount] = useState(Math.floor(Math.random() * 200) + 10);
+  const [showDeepDive, setShowDeepDive] = useState(false);
+  const [browserUrl, setBrowserUrl] = useState<string | null>(null);
 
   return (
-    <article className="border-b border-border px-4 py-5 transition-colors active:bg-secondary/30">
-      <div className="flex gap-3">
-        <div className="text-3xl pt-1 select-none">{fact.emoji}</div>
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-2">
-            <span
-              className={cn(
-                "text-xs font-medium px-2 py-0.5 rounded-full border",
-                categoryColorMap[fact.category]
-              )}
-            >
-              {categoryLabels[fact.category]}
-            </span>
-            <span className="text-xs text-muted-foreground">#{fact.id}</span>
-          </div>
+    <>
+      <article className="border-b border-border px-4 py-5 transition-colors active:bg-secondary/30">
+        <div className="flex gap-3">
+          <div className="text-3xl pt-1 select-none">{fact.emoji}</div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-2">
+              <span
+                className={cn(
+                  "text-xs font-medium px-2 py-0.5 rounded-full border",
+                  categoryColorMap[fact.category]
+                )}
+              >
+                {categoryLabels[fact.category]}
+              </span>
+              <span className="text-xs text-muted-foreground">#{fact.id}</span>
+            </div>
 
-          <h2 className="font-display font-semibold text-base sm:text-lg text-foreground mb-2 leading-snug">
-            {fact.title}
-          </h2>
+            <h2 className="font-display font-semibold text-base text-foreground mb-2 leading-snug">
+              {fact.title}
+            </h2>
 
-          <p className="text-sm text-muted-foreground leading-relaxed">
-            {fact.content}
-          </p>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {fact.content}
+            </p>
 
-          <div className="flex items-center gap-6 mt-4">
-            <button
-              onClick={() => {
-                setLiked(!liked);
-                setLikeCount((c) => (liked ? c - 1 : c + 1));
-              }}
-              className={cn(
-                "flex items-center gap-1.5 text-xs transition-colors",
-                liked ? "text-red-400" : "text-muted-foreground hover:text-red-400"
-              )}
-            >
-              <Heart className={cn("w-4 h-4", liked && "fill-current")} />
-              <span>{likeCount}</span>
-            </button>
+            {/* Deep Dive 펼침 영역 */}
+            {fact.deepDive && (
+              <div className="mt-3">
+                <button
+                  onClick={() => setShowDeepDive(!showDeepDive)}
+                  className="text-xs flex items-center gap-1 text-primary/70 active:text-primary transition-colors"
+                >
+                  <ChevronDown className={cn("w-3 h-3 transition-transform", showDeepDive && "rotate-180")} />
+                  {showDeepDive ? "접기" : "🔬 더 깊이 알아보기"}
+                </button>
 
-            <button
-              onClick={() => setSaved(!saved)}
-              className={cn(
-                "flex items-center gap-1.5 text-xs transition-colors",
-                saved ? "text-primary" : "text-muted-foreground hover:text-primary"
-              )}
-            >
-              <Bookmark className={cn("w-4 h-4", saved && "fill-current")} />
-              <span>{saved ? "저장됨" : "저장"}</span>
-            </button>
+                {showDeepDive && (
+                  <div className="mt-2 space-y-2">
+                    <p className="text-xs text-muted-foreground leading-relaxed bg-secondary/50 rounded-lg px-3 py-2.5">
+                      {fact.deepDive}
+                    </p>
 
-            <button
-              onClick={() => {
-                navigator.clipboard.writeText(`${fact.title}\n\n${fact.content}`);
-              }}
-              className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <Share2 className="w-4 h-4" />
-              <span>공유</span>
-            </button>
+                    {fact.sourceUrl && (
+                      <button
+                        onClick={() => setBrowserUrl(fact.sourceUrl!)}
+                        className="flex items-center gap-1.5 text-xs text-primary/60 active:text-primary transition-colors"
+                      >
+                        <ExternalLink className="w-3 h-3" />
+                        <span className="underline underline-offset-2">{fact.sourceLabel || "자세히 읽기"}</span>
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+
+            <div className="flex items-center gap-6 mt-4">
+              <button
+                onClick={() => {
+                  setLiked(!liked);
+                  setLikeCount((c) => (liked ? c - 1 : c + 1));
+                }}
+                className={cn(
+                  "flex items-center gap-1.5 text-xs transition-colors",
+                  liked ? "text-red-400" : "text-muted-foreground active:text-red-400"
+                )}
+              >
+                <Heart className={cn("w-4 h-4", liked && "fill-current")} />
+                <span>{likeCount}</span>
+              </button>
+
+              <button
+                onClick={() => setSaved(!saved)}
+                className={cn(
+                  "flex items-center gap-1.5 text-xs transition-colors",
+                  saved ? "text-primary" : "text-muted-foreground active:text-primary"
+                )}
+              >
+                <Bookmark className={cn("w-4 h-4", saved && "fill-current")} />
+                <span>{saved ? "저장됨" : "저장"}</span>
+              </button>
+
+              <button
+                onClick={() => {
+                  navigator.clipboard.writeText(`${fact.title}\n\n${fact.content}`);
+                }}
+                className="flex items-center gap-1.5 text-xs text-muted-foreground active:text-foreground transition-colors"
+              >
+                <Share2 className="w-4 h-4" />
+                <span>공유</span>
+              </button>
+            </div>
           </div>
         </div>
-      </div>
-    </article>
+      </article>
+
+      {browserUrl && (
+        <InAppBrowser
+          url={browserUrl}
+          title={fact.sourceLabel}
+          onClose={() => setBrowserUrl(null)}
+        />
+      )}
+    </>
   );
 }
