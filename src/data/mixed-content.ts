@@ -231,4 +231,6 @@ export const allMixedContent: MixedContent[] = [
   ...deductions,
   ...paintingQuizzes,
   ...novelQuizzes,
+  ...hieroglyphLessons,
+  ...hieroglyphQuizzes,
 ];
