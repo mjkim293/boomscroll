@@ -22,10 +22,12 @@ import { SwipeableCard } from "@/components/SwipeableCard";
 import { SupportCard } from "@/components/SupportCard";
 import { MilestoneCard, getMilestoneForIndex } from "@/components/MilestoneCard";
 import { ReviewQuizCard } from "@/components/ReviewQuizCard";
+import { FunCard } from "@/components/FunCard";
 import { facts, Category, Fact } from "@/data/facts";
 import { allMixedContent, MixedContent } from "@/data/mixed-content";
 import { useTrash } from "@/hooks/useTrash";
 import { useReviewSystem, ReviewQuiz } from "@/hooks/useReviewSystem";
+import { useFunCards, FunCardType } from "@/hooks/useFunCards";
 
 type FeedItem =
   | { kind: "fact"; data: Fact; uid: string }
