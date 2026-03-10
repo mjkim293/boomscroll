@@ -191,7 +191,7 @@ export const unitConversions = [
   (h: number) => ({ input: `체중 ${Math.floor(h * 0.4)}kg`, result: `금 ${(h * 0.4 * 70000).toLocaleString()}달러`, note: "금 1kg ≈ 7만 달러 기준" }),
   (h: number) => ({ input: `키 ${h}cm`, result: `500원 동전 ${Math.floor(h / 2.6)}개`, note: "500원 동전 지름 2.6cm" }),
   (h: number) => ({ input: `오늘 걸은 거리 ${(h * 30).toFixed(0)}m`, result: `개미 ${Math.floor(h * 30 / 0.003)}걸음`, note: "개미 보폭 약 3mm" }),
-  (h: number) => ({ input: `체온 ${(36 + Math.random()).toFixed(1)}°C`, result: `${(36 + Math.random()).toFixed(1) * 9/5 + 32}°F`, note: "화씨로 보면 더 뜨거워 보임" }),
+  (h: number) => { const t = 36 + Math.random(); return { input: `체온 ${t.toFixed(1)}°C`, result: `${(t * 9/5 + 32).toFixed(1)}°F`, note: "화씨로 보면 더 뜨거워 보임" }; },
   (h: number) => ({ input: `키 ${h}cm`, result: `스머프 ${(h / 3).toFixed(0)}마리`, note: "스머프 키 약 3cm (사과 3개 높이)" }),
   (h: number) => ({ input: `숨 쉬는 횟수 ${Math.floor(h * 100)}회/시간`, result: `풍선 ${Math.floor(h * 100 / 20)}개 분량`, note: "풍선 1개 ≈ 숨 20번 분량" }),
   (h: number) => ({ input: `머리카락 ${Math.floor(h * 600)}가닥`, result: `줄 세우면 ${(h * 600 * 0.25 / 100).toFixed(0)}m`, note: "머리카락 1가닥 약 25cm" }),
