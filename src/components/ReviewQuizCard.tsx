@@ -114,7 +114,7 @@ export function ReviewQuizCard({ quiz, onCorrect, onWrong, honorificTitle }: Rev
                     <span className="font-semibold text-destructive">아쉽네요!</span>
                   </div>
                   <p className="text-muted-foreground">
-                    이 카드가 곧 다시 나타날 거예요. 한 번 더 읽어보세요! 📖
+                    슬쩍 다시 보여줄게요. 이번엔 눈에 들어올 거예요 😏
                   </p>
                 </div>
               )}
