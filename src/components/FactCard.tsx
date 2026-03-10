@@ -23,7 +23,14 @@ export function FactCard({ fact, isReshow }: { fact: Fact; isReshow?: boolean })
 
   return (
     <>
-      <article className="border-b border-border px-4 py-5 transition-colors active:bg-secondary/30">
+      <article className={cn("border-b border-border px-4 py-5 transition-colors active:bg-secondary/30", isReshow && "bg-primary/[0.02] border-l-2 border-l-primary/30")}>
+        {isReshow && (
+          <div className="flex items-center gap-1.5 mb-2 ml-10">
+            <span className="text-[10px] font-medium px-2 py-0.5 rounded-full border border-primary/30 bg-primary/10 text-primary">
+              📖 복습 카드 — 다시 한번 읽어보세요!
+            </span>
+          </div>
+        )}
         <div className="flex gap-3">
           <div className="text-3xl pt-1 select-none">{fact.emoji}</div>
           <div className="flex-1 min-w-0">

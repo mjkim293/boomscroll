@@ -22,14 +22,21 @@ interface FeedHeaderProps {
 
 const categories: (Category | "all")[] = ["all", "science", "history", "psychology", "nature", "tech", "language"];
 
-export function FeedHeader({ activeCategory, onCategoryChange, trashCount = 0 }: FeedHeaderProps) {
+export function FeedHeader({ activeCategory, onCategoryChange, trashCount = 0, honorificTitle }: FeedHeaderProps) {
   const navigate = useNavigate();
 
   return (
     <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border">
       <div className="px-4 py-3 flex items-center gap-3">
         <Brain className="w-6 h-6 text-primary shrink-0" />
-        <h1 className="font-display font-bold text-lg text-foreground">BrainFeed</h1>
+        <div className="flex-1 min-w-0">
+          <h1 className="font-display font-bold text-lg text-foreground leading-tight">BrainFeed</h1>
+          {honorificTitle && (
+            <p className="text-[10px] text-primary/70 truncate leading-tight" title={honorificTitle}>
+              ✨ {honorificTitle}
+            </p>
+          )}
+        </div>
         <div className="ml-auto flex items-center gap-1">
           <WikiSettings />
           <button
