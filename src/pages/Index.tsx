@@ -120,6 +120,7 @@ const Index = () => {
   const { addToTrash, trash } = useTrash();
   const review = useReviewSystem();
   const funCards = useFunCards();
+  const affinity = useDevAffinity();
   const cardsSinceLastReview = useRef(0);
   const cardsSinceLastFun = useRef(0);
 
