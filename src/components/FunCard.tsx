@@ -455,14 +455,7 @@ function AbsurdHoroscope() {
 }
 
 // ====== 13. USELESS CERTIFICATE ======
-const certificates = [
-  { title: "공식 둠스크롤링 탈출 인증서", body: "SNS 대신 지식을 선택한 당신에게", grade: "S등급" },
-  { title: "우주 먼지 인증서", body: "당신의 원자는 138억 년 전 빅뱅에서 왔음을 인증합니다", grade: "원조 멤버" },
-  { title: "호흡 자격증", body: "의식하지 않아도 숨 쉬는 능력을 공식 인증합니다", grade: "프로급" },
-  { title: "시간 낭비 마스터", body: "이 인증서를 읽는 데 5초를 사용했음을 인증합니다", grade: "골드" },
-  { title: "중력 적응 전문가", body: "지구 중력 9.8m/s²에 완벽히 적응한 것을 인증합니다", grade: "지구인 1등급" },
-  { title: "산소-이산화탄소 변환 기술자", body: "매 순간 O₂를 CO₂로 변환하는 업무를 성실히 수행 중", grade: "무결점" },
-];
+// certificates imported from data file
 
 function UselessCertificate() {
   const [cert] = useState(() => certificates[Math.floor(Math.random() * certificates.length)]);
