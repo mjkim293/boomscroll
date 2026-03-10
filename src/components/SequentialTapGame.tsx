@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { cn } from "@/lib/utils";
-import { Zap, RotateCcw, Trophy } from "lucide-react";
+import { Zap, RotateCcw, Trophy, Users } from "lucide-react";
+import { getFakeRanking, formatRanking } from "@/lib/fakeRanking";
 
 const STORAGE_KEY = "brainfeed-sequential-level";
 
