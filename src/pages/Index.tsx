@@ -150,14 +150,18 @@ const Index = () => {
         trashCount={trash.length}
       />
       <main className="w-full">
-        {feed.map((item, index) => (
-          <div key={item.uid}>
-            <SwipeableCard onSwipeLeft={() => handleSwipeLeft(item)}>
-              {renderFeedItemContent(item)}
-            </SwipeableCard>
-            {(index + 1) % 10 === 0 && <SupportCard />}
-          </div>
-        ))}
+        {feed.map((item, index) => {
+          const milestone = getMilestoneForIndex(index);
+          return (
+            <div key={item.uid}>
+              {milestone && <MilestoneCard milestone={milestone} />}
+              <SwipeableCard onSwipeLeft={() => handleSwipeLeft(item)}>
+                {renderFeedItemContent(item)}
+              </SwipeableCard>
+              {(index + 1) % 10 === 0 && <SupportCard />}
+            </div>
+          );
+        })}
         <div ref={loaderRef} className="py-8 text-center text-sm text-muted-foreground">
           {loading ? (
             <span className="animate-pulse">새로운 콘텐츠를 불러오는 중... 🧠</span>
