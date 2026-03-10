@@ -221,7 +221,8 @@ const uselessStats = [
 
 function UselessStats() {
   const [stats, setStats] = useState(() => [0, 1, 2].map(() => uselessStats[Math.floor(Math.random() * uselessStats.length)]()));
-  const reroll = () => setStats([0, 1, 2].map(() => uselessStats[Math.floor(Math.random() * uselessStats.length)]()));
+  const [retries, setRetries] = useState(0);
+  const reroll = () => { setStats([0, 1, 2].map(() => uselessStats[Math.floor(Math.random() * uselessStats.length)]())); setRetries(r => r + 1); };
 
   return (
     <FunWrapper emoji="📊" label="쓸데없는 능력치">
@@ -236,7 +237,7 @@ function UselessStats() {
           </div>
         ))}
       </div>
-      <button onClick={reroll} className="mt-3 text-[10px] text-primary/60 active:text-primary">🎲 능력치 다시 굴리기</button>
+      <RetryButton retriesUsed={retries} onRetry={reroll} label="🎲 능력치 다시 굴리기" />
     </FunWrapper>
   );
 }
