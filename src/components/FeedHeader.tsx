@@ -2,6 +2,7 @@ import { Brain, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Category, categoryLabels, categoryEmojis } from "@/data/facts";
 import { cn } from "@/lib/utils";
+import { WikiSettings } from "@/components/WikiSettings";
 
 const categoryColorMap: Record<string, string> = {
   science: "border-category-science/50 text-category-science bg-category-science/10",
