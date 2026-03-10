@@ -210,6 +210,9 @@ const Index = () => {
         onCategoryChange={setActiveCategory}
         trashCount={trash.length}
         honorificTitle={review.correctCount > 0 ? review.honorificTitle : undefined}
+        affinityLevel={affinity.currentLevel}
+        affinityProgress={affinity.progress}
+        affinityNextLevel={affinity.nextLevel}
       />
       <main className="w-full">
         {feed.map((item, index) => {
