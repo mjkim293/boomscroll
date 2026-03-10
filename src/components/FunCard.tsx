@@ -209,16 +209,7 @@ function UselessStats() {
 }
 
 // ====== 5. BRAIN BGM ======
-const bgmList = [
-  { song: "에릭 사티 — 짐노페디 1번", reason: "뇌파가 고요한 호수를 원하고 있습니다", genre: "클래식" },
-  { song: "Daft Punk — Around the World", reason: "뉴런들이 반복적 자극을 갈구합니다", genre: "일렉트로닉" },
-  { song: "모차르트 — 터키 행진곡", reason: "도파민 수치가 경쾌함을 요구합니다", genre: "클래식" },
-  { song: "Radiohead — Everything In Its Right Place", reason: "전두엽이 질서를 원하지만 혼돈도 괜찮다고 합니다", genre: "얼터너티브" },
-  { song: "Hans Zimmer — Time", reason: "편도체가 웅장한 서사를 갈구합니다", genre: "영화음악" },
-  { song: "Mac DeMarco — Chamber of Reflection", reason: "부교감신경이 나른한 오후를 권장합니다", genre: "인디" },
-  { song: "Nujabes — Aruarian Dance", reason: "전두엽과 변연계가 동시에 평화를 선언했습니다", genre: "로파이" },
-  { song: "Tame Impala — Let It Happen", reason: "기저핵이 흐름에 몸을 맡기라 합니다", genre: "사이키델릭" },
-];
+// bgmList imported from data file
 
 function BrainBGM() {
   const [result, setResult] = useState<typeof bgmList[0] | null>(null);
