@@ -398,14 +398,7 @@ function FutureNote() {
 }
 
 // ====== 10. EXPRESSION JUDGE ======
-const expressions = [
-  { face: "😐", desc: "무의 경지. 달마가 면벽 9년 한 그 표정입니다.", advice: "커피 한 잔을 권합니다." },
-  { face: "🤨", desc: "미세한 의심. 방금 읽은 것이 진짜인지 확인하고 싶은 표정.", advice: "의심은 지성의 시작입니다." },
-  { face: "😏", desc: "뭔가 알고 있다는 표정. 우월감과 여유가 공존합니다.", advice: "그 지식, 아끼지 말고 나누세요." },
-  { face: "🥱", desc: "지적 과부하 직전. 뇌가 쿨다운을 요청하고 있습니다.", advice: "스트레칭을 추천합니다." },
-  { face: "😮", desc: "놀라움. 방금 새로운 시냅스가 형성되었을 가능성이 높습니다.", advice: "이 느낌을 기억하세요." },
-  { face: "🤯", desc: "멘탈 폭발 직전. 우주의 진실을 감당하기 어려운 상태.", advice: "심호흡. 당신은 먼지입니다. (위로임)" },
-];
+// expressions imported from data file
 
 function ExpressionJudge() {
   const [expr, setExpr] = useState(() => expressions[Math.floor(Math.random() * expressions.length)]);
