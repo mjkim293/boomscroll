@@ -6,6 +6,8 @@ import { QuoteCard } from "@/components/QuoteCard";
 import { RealOrFakeCard } from "@/components/RealOrFakeCard";
 import { VocabCard } from "@/components/VocabCard";
 import { ThoughtCard } from "@/components/ThoughtCard";
+import { DarkHumorCard } from "@/components/DarkHumorCard";
+import { MysticalCard } from "@/components/MysticalCard";
 import { facts, Category, Fact } from "@/data/facts";
 import { allMixedContent, MixedContent } from "@/data/mixed-content";
 
