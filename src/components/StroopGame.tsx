@@ -64,16 +64,15 @@ export function StroopGame() {
 
   useEffect(() => {
     if (phase !== "playing") return;
-    const id = setInterval(() => {
+    const id = window.setInterval(() => {
       const remaining = timePerRound - (Date.now() - startTimeRef.current);
       setTimeLeft(Math.max(0, remaining));
       if (remaining <= 0) {
-        // Timeout = wrong
         handleAnswer(-1);
       }
     }, 50);
     timerRef.current = id;
-    return () => clearInterval(id);
+    return () => window.clearInterval(id);
   }, [phase, currentIdx, timePerRound]);
 
   const handleAnswer = (colorIndex: number) => {
