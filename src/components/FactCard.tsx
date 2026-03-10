@@ -27,7 +27,7 @@ export function FactCard({ fact, isReshow }: { fact: Fact; isReshow?: boolean })
         {isReshow && (
           <div className="flex items-center gap-1.5 mb-2 ml-10">
             <span className="text-[10px] font-medium px-2 py-0.5 rounded-full border border-primary/30 bg-primary/10 text-primary">
-              📖 복습 카드 — 다시 한번 읽어보세요!
+              👀 아까 그거 기억나요?
             </span>
           </div>
         )}

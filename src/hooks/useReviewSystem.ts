@@ -125,7 +125,7 @@ function generateWrongAnswers(fact: Fact, correct: string): string[] {
 }
 
 export function getHonorificTitle(correctCount: number): string {
-  if (correctCount === 0) return "호기심 많은 유저";
+  if (correctCount === 0) return "호기심 많은 탐험가";
 
   const adjs = titleAdjectives.slice(0, Math.min(correctCount, titleAdjectives.length));
 

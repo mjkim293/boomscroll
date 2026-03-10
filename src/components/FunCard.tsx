@@ -400,7 +400,7 @@ function FutureNote() {
             type="text"
             value={note}
             onChange={(e) => setNote(e.target.value)}
-            placeholder="예: 오늘 배운 거 복습해라 이 바보야"
+            placeholder="예: 내일도 쓸데없는 지식 수집해라 이 바보야"
             className="w-full text-sm px-3 py-2 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary/50"
             maxLength={100}
           />
@@ -836,7 +836,7 @@ const devQuizzes = [
   { question: "개발자가 가장 좋아하는 음식은?", options: ["라면 🍜", "피자 🍕", "초밥 🍣", "삼겹살 🥓"], answer: 0, reaction: "INTP는 조리 시간 최소화를 추구합니다." },
   { question: "개발자의 수면 시간은?", options: ["6시간 미만", "6-7시간", "7-8시간", "규칙적이지 않음"], answer: 3, reaction: "INTP의 수면 패턴은 양자역학만큼 예측 불가능합니다." },
   { question: "개발자가 가장 싫어하는 것은?", options: ["아침 회의", "불필요한 사교", "정리정돈", "잡담 전화"], answer: 1, reaction: "에너지 드레인 1순위: 의미 없는 스몰토크" },
-  { question: "개발자가 이 앱에서 가장 좋아하는 코너는?", options: ["팩트 카드", "복습 퀴즈", "Fun 카드", "생각의 불씨"], answer: 2, reaction: "네, 자기가 만든 어처구니없는 코너를 제일 좋아합니다." },
+  { question: "개발자가 이 앱에서 가장 좋아하는 코너는?", options: ["팩트 카드", "기억력 퀴즈", "Fun 카드", "생각의 불씨"], answer: 2, reaction: "네, 자기가 만든 어처구니없는 코너를 제일 좋아합니다." },
   { question: "개발자의 유형은?", options: ["아침형 인간", "저녁형 인간", "새벽형 인간", "항시형 인간"], answer: 2, reaction: "새벽 2-5시가 골든타임. 세상이 조용할 때 Ti가 활성화됩니다." },
   { question: "개발자가 코딩할 때 마시는 것은?", options: ["아메리카노", "에너지 드링크", "녹차", "물"], answer: 0, reaction: "아이스 아메리카노. 겨울에도. 협상 불가." },
   { question: "개발자의 브라우저 탭 수는?", options: ["5개 이하", "10-20개", "30-50개", "세는 걸 포기함"], answer: 3, reaction: "INTP의 Ne가 열어놓은 탭 = 사고의 분기점들. 절대 닫으면 안 됩니다." },
