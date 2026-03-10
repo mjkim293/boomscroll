@@ -639,17 +639,7 @@ function ConspiracyTheory() {
   );
 }
 
-// ====== 19. NERDY PICKUP LINE ======
-const pickupLines = [
-  { line: "당신은 √(-1)인가요? 비현실적으로 아름다우니까요.", field: "수학" },
-  { line: "당신은 양자 얽힘인가요? 멀리 있어도 연결된 느낌이 들어서.", field: "물리학" },
-  { line: "당신의 이름이 구글인가요? 제가 찾던 모든 것이 당신에게 있어서.", field: "IT" },
-  { line: "당신은 히포캄퍼스인가요? 당신을 잊을 수가 없어서.", field: "뇌과학" },
-  { line: "당신은 DNA 헬리케이스인가요? 제 마음을 풀어헤치니까.", field: "생물학" },
-  { line: "당신은 11차원인가요? 이해할 수 없지만 매력적이에요.", field: "초끈이론" },
-  { line: "당신의 눈은 사건의 지평선인가요? 한번 빠지면 못 나오겠어요.", field: "천문학" },
-  { line: "당신은 카페인인가요? 없으면 기능을 못 하겠어요.", field: "화학" },
-];
+// pickupLines imported from data file
 
 function NerdyPickupLine() {
   const [line, setLine] = useState(() => pickupLines[Math.floor(Math.random() * pickupLines.length)]);
