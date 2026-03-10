@@ -61,11 +61,13 @@ function MealRoulette() {
   const [spinning, setSpinning] = useState(false);
   const [current, setCurrent] = useState(meals[0]);
   const [final, setFinal] = useState<string | null>(null);
+  const [retries, setRetries] = useState(0);
   const intervalRef = useRef<ReturnType<typeof setInterval>>();
 
   const spin = useCallback(() => {
     setFinal(null);
     setSpinning(true);
+    setRetries(r => r + 1);
     let count = 0;
     const maxCount = 20 + Math.floor(Math.random() * 10);
     intervalRef.current = setInterval(() => {
@@ -98,12 +100,17 @@ function MealRoulette() {
             우주가 당신에게 내린 오늘의 메뉴입니다. 거부하면 저주받습니다. 🫡
           </p>
         )}
-        <button onClick={spin} disabled={spinning} className={cn(
-          "text-sm font-medium px-5 py-2 rounded-full border transition-all",
-          spinning ? "border-muted text-muted-foreground" : "border-primary/50 text-primary active:scale-95 active:bg-primary/10"
-        )}>
-          {spinning ? "운명을 계산하는 중..." : final ? "🎰 다시 돌리기" : "🎰 룰렛 돌리기"}
-        </button>
+        {retries === 0 ? (
+          <button onClick={spin} className="text-sm font-medium px-5 py-2 rounded-full border border-primary/50 text-primary active:scale-95 active:bg-primary/10 transition-all">
+            🎰 룰렛 돌리기
+          </button>
+        ) : final && !spinning ? (
+          <RetryButton retriesUsed={retries} onRetry={spin} label="🎰 다시 돌리기" />
+        ) : spinning ? (
+          <button disabled className="text-sm font-medium px-5 py-2 rounded-full border border-muted text-muted-foreground">
+            운명을 계산하는 중...
+          </button>
+        ) : null}
       </div>
     </FunWrapper>
   );
