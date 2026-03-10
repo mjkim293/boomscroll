@@ -28,6 +28,7 @@ import { allMixedContent, MixedContent } from "@/data/mixed-content";
 import { useTrash } from "@/hooks/useTrash";
 import { useReviewSystem, ReviewQuiz } from "@/hooks/useReviewSystem";
 import { useFunCards, FunCardType } from "@/hooks/useFunCards";
+import { useDevAffinity } from "@/hooks/useDevAffinity";
 
 type FeedItem =
   | { kind: "fact"; data: Fact; uid: string }
