@@ -1,6 +1,7 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { cn } from "@/lib/utils";
-import { Brain, RotateCcw, Trophy } from "lucide-react";
+import { Brain, RotateCcw, Trophy, Users } from "lucide-react";
+import { getFakeRanking, formatRanking } from "@/lib/fakeRanking";
 
 const STORAGE_KEY = "brainfeed-simon-level";
 const COLORS = [
