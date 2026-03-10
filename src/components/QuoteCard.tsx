@@ -7,7 +7,7 @@ export function QuoteCard({ item }: { item: QuoteItem }) {
   const [liked, setLiked] = useState(false);
 
   return (
-    <article className="border-b border-border px-4 py-5 sm:px-6">
+    <article className="border-b border-border px-4 py-5">
       <div className="flex gap-3">
         <div className="text-3xl pt-1 select-none">{item.emoji}</div>
         <div className="flex-1 min-w-0">
