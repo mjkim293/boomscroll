@@ -14,7 +14,7 @@ const categoryColorMap: Record<string, string> = {
   language: "bg-category-language/15 text-category-language border-category-language/30",
 };
 
-export function FactCard({ fact }: { fact: Fact }) {
+export function FactCard({ fact, isReshow }: { fact: Fact; isReshow?: boolean }) {
   const [liked, setLiked] = useState(false);
   const [saved, setSaved] = useState(false);
   const [likeCount, setLikeCount] = useState(Math.floor(Math.random() * 200) + 10);
