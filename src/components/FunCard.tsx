@@ -658,14 +658,7 @@ function NerdyPickupLine() {
   );
 }
 
-// ====== 20. ABSURD DEBATE ======
-const debates = [
-  { topic: "시리얼에 우유를 먼저 vs 시리얼을 먼저", a: "우유 먼저파: 시리얼이 덜 눅눅해짐", b: "시리얼 먼저파: 인류 문명의 기본 순서" },
-  { topic: "핫도그는 샌드위치인가?", a: "맞다: 빵 사이에 고기가 있으면 샌드위치", b: "아니다: 그러면 타코도 샌드위치냐" },
-  { topic: "시간여행이 가능하다면 과거 vs 미래", a: "과거: 역사를 직접 볼 수 있음 (개입 금지)", b: "미래: 로또 번호를 알 수 있음 (솔직해지자)" },
-  { topic: "투명인간 vs 하늘을 나는 능력", a: "투명인간: 사회적 실험 가능 (범죄 아님)", b: "비행: 출퇴근 혁명 + 교통비 0원" },
-  { topic: "좀비 아포칼립스에서 무기: 야구방망이 vs 프라이팬", a: "야구방망이: 리치가 김, 정통파", b: "프라이팬: 요리도 가능, 다기능성" },
-];
+// debates imported from data file
 
 function AbsurdDebate() {
   const [d] = useState(() => debates[Math.floor(Math.random() * debates.length)]);
