@@ -324,14 +324,7 @@ function UselessUnitConverter() {
 }
 
 // ====== 8. TODAY'S ROCK ======
-const rocks = [
-  { name: "스티브", age: "4억 2천만", personality: "과묵하지만 신뢰할 수 있는 타입. 비가 오면 살짝 반짝입니다.", shape: "🪨" },
-  { name: "제니퍼", age: "2억 8천만", personality: "화성암 출신의 열정파. 한때 용암이었던 과거를 부끄러워합니다.", shape: "🪨" },
-  { name: "케빈", age: "6억 1천만", personality: "퇴적암계의 어른. 수많은 지층 친구들의 상담역을 맡고 있습니다.", shape: "🪨" },
-  { name: "미셸", age: "1억 5천만", personality: "변성암. 엄청난 압력을 견뎌낸 강인한 정신의 소유자. 다이아몬드가 될 뻔했습니다.", shape: "💎" },
-  { name: "토니", age: "3억 9천만", personality: "해변 출신으로 항상 여유롭습니다. 파도 소리를 기억하고 있다고 주장합니다.", shape: "🪨" },
-  { name: "헬렌", age: "8억", personality: "지구에서 가장 오래된 돌 중 하나. 공룡도 '선배님'이라 불렀습니다.", shape: "🪨" },
-];
+// rocks imported from data file
 
 function TodaysRock() {
   const [rock] = useState(() => rocks[Math.floor(Math.random() * rocks.length)]);
