@@ -33,7 +33,8 @@ type FeedItem =
   | { kind: "fact"; data: Fact; uid: string }
   | { kind: "mixed"; data: MixedContent; uid: string }
   | { kind: "review"; data: ReviewQuiz; uid: string }
-  | { kind: "reshow"; data: Fact; uid: string };
+  | { kind: "reshow"; data: Fact; uid: string }
+  | { kind: "fun"; data: FunCardType; uid: string };
 
 function shuffleArray<T>(arr: T[]): T[] {
   const shuffled = [...arr];
