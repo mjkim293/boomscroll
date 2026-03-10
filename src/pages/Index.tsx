@@ -88,6 +88,8 @@ function renderFeedItemContent(item: FeedItem) {
       return null;
     case "minor": return <MinorKnowledgeCard item={mixed} />;
     case "deduction": return <DeductionCard item={mixed} />;
+    case "painting": return <PaintingQuizCard item={mixed} />;
+    case "novel": return <NovelQuizCard item={mixed} />;
     default: return null;
   }
 }
