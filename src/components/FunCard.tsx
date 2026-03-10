@@ -55,13 +55,7 @@ function FunWrapper({ emoji, label, children }: { emoji: string; label: string; 
 }
 
 // ====== 1. MEAL ROULETTE ======
-const meals = [
-  "떡볶이 🌶️", "김치찌개 🍲", "피자 🍕", "초밥 🍣", "냉면 🍜",
-  "치킨 🍗", "삼겹살 🥓", "파스타 🍝", "햄버거 🍔", "비빔밥 🍚",
-  "우동 🍜", "돈카츠 🐷", "쌀국수 🍲", "타코 🌮", "카레 🍛",
-  "짜장면 🥢", "순두부찌개 🫕", "샐러드 🥗", "부리또 🌯", "라멘 🍜",
-  "제육볶음 🐽", "감자탕 🦴", "칼국수 🍜", "마라탕 🔥", "족발 🦶",
-];
+// meals imported from data file
 
 function MealRoulette() {
   const [spinning, setSpinning] = useState(false);
