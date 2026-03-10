@@ -80,6 +80,10 @@ function renderFeedItem(item: FeedItem) {
       return <VocabCard key={item.uid} item={mixed} />;
     case "thought":
       return <ThoughtCard key={item.uid} item={mixed} />;
+    case "darkhumor":
+      return <DarkHumorCard key={item.uid} item={mixed} />;
+    case "mystical":
+      return <MysticalCard key={item.uid} item={mixed} />;
     default:
       return null;
   }
