@@ -7,6 +7,9 @@ export interface Fact {
   content: string;
   source?: string;
   emoji: string;
+  deepDive?: string;
+  sourceUrl?: string;
+  sourceLabel?: string;
 }
 
 export const categoryLabels: Record<Category, string> = {
