@@ -175,9 +175,10 @@ const Index = () => {
       if ((item.kind === "fact" || item.kind === "reshow") && !observedCards.current.has(item.uid)) {
         observedCards.current.add(item.uid);
         review.markSeen(item.data as Fact);
+        affinity.addCardSeen();
       }
     });
-  }, [feed, review]);
+  }, [feed, review, affinity]);
 
   useEffect(() => {
     const sourceFacts = activeCategory === "all" ? facts : facts.filter(f => f.category === activeCategory);
