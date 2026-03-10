@@ -165,6 +165,22 @@ const Index = () => {
         }
       }
 
+      // Inject a fun card once per batch (if not yet shown today)
+      if (!funCardInserted.current) {
+        const funType = funCards.getAvailableFunCard();
+        if (funType) {
+          // Insert at a random position in the batch
+          const pos = Math.floor(Math.random() * Math.min(enriched.length, 8)) + 3;
+          enriched.splice(pos, 0, {
+            kind: "fun",
+            data: funType,
+            uid: `fun-${funType}-${Date.now()}`,
+          });
+          funCards.markShown(funType);
+          funCardInserted.current = true;
+        }
+      }
+
       setFeed((prev) => [...prev, ...enriched]);
       setLoading(false);
     }, 300);
