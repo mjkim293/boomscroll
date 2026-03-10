@@ -88,6 +88,16 @@ function renderFeedItem(item: FeedItem) {
       return <DarkHumorCard key={item.uid} item={mixed} />;
     case "mystical":
       return <MysticalCard key={item.uid} item={mixed} />;
+    case "game":
+      if (mixed.type === "game") {
+        switch (mixed.gameType) {
+          case "sequential": return <SequentialTapGame key={item.uid} />;
+          case "reaction": return <ReactionSpeedGame key={item.uid} />;
+          case "simon": return <SimonGame key={item.uid} />;
+          case "stroop": return <StroopGame key={item.uid} />;
+        }
+      }
+      return null;
     default:
       return null;
   }
