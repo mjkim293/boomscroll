@@ -257,10 +257,12 @@ const bgmList = [
 function BrainBGM() {
   const [result, setResult] = useState<typeof bgmList[0] | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
+  const [retries, setRetries] = useState(0);
 
   const analyze = () => {
     setResult(null);
     setAnalyzing(true);
+    setRetries(r => r + 1);
     setTimeout(() => {
       setResult(bgmList[Math.floor(Math.random() * bgmList.length)]);
       setAnalyzing(false);
@@ -287,7 +289,7 @@ function BrainBGM() {
               <span className="text-[10px] text-primary/70 font-medium">{result.genre}</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed italic">"{result.reason}"</p>
-            <button onClick={analyze} className="mt-3 text-[10px] text-primary/60 active:text-primary">다시 분석하기</button>
+            <RetryButton retriesUsed={retries} onRetry={analyze} label="다시 분석하기" />
           </div>
         ) : (
           <>
