@@ -4,13 +4,15 @@ export type FunCardType =
   | "meal" | "magic8" | "pastlife" | "stats" | "bgm" | "timer"
   | "unit" | "rock" | "futurenote" | "expression" | "superpower"
   | "horoscope" | "certificate" | "ghost" | "color" | "icemelt"
-  | "excuse" | "conspiracy" | "pickup" | "debate";
+  | "excuse" | "conspiracy" | "pickup" | "debate"
+  | "devtmi" | "devquiz" | "devfeedback" | "devvote";
 
 const ALL_FUN_TYPES: FunCardType[] = [
   "meal", "magic8", "pastlife", "stats", "bgm", "timer",
   "unit", "rock", "futurenote", "expression", "superpower",
   "horoscope", "certificate", "ghost", "color", "icemelt",
   "excuse", "conspiracy", "pickup", "debate",
+  "devtmi", "devquiz", "devfeedback", "devvote",
 ];
 
 export function useFunCards() {
