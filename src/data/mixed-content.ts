@@ -1,4 +1,13 @@
-export type ContentType = "fact" | "quiz" | "quote" | "realorfake" | "vocab" | "thought" | "darkhumor" | "mystical";
+export type ContentType = "fact" | "quiz" | "quote" | "realorfake" | "vocab" | "thought" | "darkhumor" | "mystical" | "game";
+
+export interface GameItem {
+  type: "game";
+  id: number;
+  emoji: string;
+  gameType: "sequential" | "reaction" | "simon" | "stroop";
+  title: string;
+  description: string;
+}
 
 export interface QuizItem {
   type: "quiz";
