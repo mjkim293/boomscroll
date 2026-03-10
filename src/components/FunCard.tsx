@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { cn } from "@/lib/utils";
 import type { FunCardType } from "@/hooks/useFunCards";
+import { getLevelForPoints } from "@/hooks/useDevAffinity";
 
 // ====== SHARED WRAPPER ======
 function FunWrapper({ emoji, label, children }: { emoji: string; label: string; children: React.ReactNode }) {
