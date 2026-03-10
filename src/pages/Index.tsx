@@ -21,13 +21,17 @@ import { StroopGame } from "@/components/StroopGame";
 import { SwipeableCard } from "@/components/SwipeableCard";
 import { SupportCard } from "@/components/SupportCard";
 import { MilestoneCard, getMilestoneForIndex } from "@/components/MilestoneCard";
+import { ReviewQuizCard } from "@/components/ReviewQuizCard";
 import { facts, Category, Fact } from "@/data/facts";
 import { allMixedContent, MixedContent } from "@/data/mixed-content";
 import { useTrash } from "@/hooks/useTrash";
+import { useReviewSystem, ReviewQuiz } from "@/hooks/useReviewSystem";
 
 type FeedItem =
   | { kind: "fact"; data: Fact; uid: string }
-  | { kind: "mixed"; data: MixedContent; uid: string };
+  | { kind: "mixed"; data: MixedContent; uid: string }
+  | { kind: "review"; data: ReviewQuiz; uid: string }
+  | { kind: "reshow"; data: Fact; uid: string };
 
 function shuffleArray<T>(arr: T[]): T[] {
   const shuffled = [...arr];
@@ -68,10 +72,11 @@ function generateBatch(
 }
 
 function renderFeedItemContent(item: FeedItem) {
-  if (item.kind === "fact") {
-    return <FactCard fact={item.data} />;
+  if (item.kind === "fact" || item.kind === "reshow") {
+    return <FactCard fact={item.data as Fact} isReshow={item.kind === "reshow"} />;
   }
-  const mixed = item.data;
+  if (item.kind === "review") return null; // handled separately
+  const mixed = item.data as MixedContent;
   switch (mixed.type) {
     case "quiz": return <QuizCard item={mixed} />;
     case "quote": return <QuoteCard item={mixed} />;
@@ -109,21 +114,71 @@ const Index = () => {
   const loaderRef = useRef<HTMLDivElement>(null);
   const batchCounter = useRef(1);
   const { addToTrash, trash } = useTrash();
+  const review = useReviewSystem();
+  const cardsSinceLastReview = useRef(0);
+
+  // Track seen facts via IntersectionObserver
+  const observedCards = useRef<Set<string>>(new Set());
 
   const loadMore = useCallback(() => {
     setLoading(true);
     setTimeout(() => {
       const sourceFacts = activeCategory === "all" ? facts : facts.filter(f => f.category === activeCategory);
-      const newBatch = generateBatch(sourceFacts, allMixedContent, batchCounter.current, activeCategory);
+      let newBatch = generateBatch(sourceFacts, allMixedContent, batchCounter.current, activeCategory);
       batchCounter.current += 1;
-      setFeed((prev) => [...prev, ...newBatch]);
+
+      // Inject review quizzes and reshows into the batch
+      const enriched: FeedItem[] = [];
+      for (const item of newBatch) {
+        enriched.push(item);
+        cardsSinceLastReview.current++;
+
+        // Every 7-ish cards, try to inject a review quiz or reshow
+        if (cardsSinceLastReview.current >= 7) {
+          // First try reshow (wrong answers get priority)
+          const reshow = review.popReshow();
+          if (reshow) {
+            enriched.push({
+              kind: "reshow",
+              data: reshow,
+              uid: `reshow-${reshow.id}-${Date.now()}`,
+            });
+            cardsSinceLastReview.current = 0;
+            continue;
+          }
+
+          // Then try a review quiz
+          const quiz = review.tryGenerateReviewQuiz();
+          if (quiz) {
+            enriched.push({
+              kind: "review",
+              data: quiz,
+              uid: `review-${quiz.id}`,
+            });
+            cardsSinceLastReview.current = 0;
+          }
+        }
+      }
+
+      setFeed((prev) => [...prev, ...enriched]);
       setLoading(false);
     }, 300);
-  }, [activeCategory]);
+  }, [activeCategory, review]);
+
+  // Mark facts as seen when they scroll into view
+  useEffect(() => {
+    feed.forEach((item) => {
+      if ((item.kind === "fact" || item.kind === "reshow") && !observedCards.current.has(item.uid)) {
+        observedCards.current.add(item.uid);
+        review.markSeen(item.data as Fact);
+      }
+    });
+  }, [feed, review]);
 
   useEffect(() => {
     const sourceFacts = activeCategory === "all" ? facts : facts.filter(f => f.category === activeCategory);
     batchCounter.current = 1;
+    cardsSinceLastReview.current = 0;
     setFeed(generateBatch(sourceFacts, allMixedContent, 0, activeCategory));
   }, [activeCategory]);
 
@@ -139,7 +194,8 @@ const Index = () => {
   }, [loadMore, loading]);
 
   const handleSwipeLeft = (item: FeedItem) => {
-    addToTrash({ uid: item.uid, kind: item.kind, data: item.data });
+    if (item.kind === "review") return;
+    addToTrash({ uid: item.uid, kind: item.kind === "reshow" ? "fact" : item.kind, data: item.data });
   };
 
   return (
@@ -148,6 +204,7 @@ const Index = () => {
         activeCategory={activeCategory}
         onCategoryChange={setActiveCategory}
         trashCount={trash.length}
+        honorificTitle={review.correctCount > 0 ? review.honorificTitle : undefined}
       />
       <main className="w-full">
         {feed.map((item, index) => {
@@ -155,9 +212,18 @@ const Index = () => {
           return (
             <div key={item.uid}>
               {milestone && <MilestoneCard milestone={milestone} />}
-              <SwipeableCard onSwipeLeft={() => handleSwipeLeft(item)}>
-                {renderFeedItemContent(item)}
-              </SwipeableCard>
+              {item.kind === "review" ? (
+                <ReviewQuizCard
+                  quiz={item.data as ReviewQuiz}
+                  onCorrect={review.handleCorrect}
+                  onWrong={review.handleWrong}
+                  honorificTitle={review.honorificTitle}
+                />
+              ) : (
+                <SwipeableCard onSwipeLeft={() => handleSwipeLeft(item)}>
+                  {renderFeedItemContent(item)}
+                </SwipeableCard>
+              )}
               {(index + 1) % 10 === 0 && <SupportCard />}
             </div>
           );
