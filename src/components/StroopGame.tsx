@@ -1,6 +1,7 @@
 import { useState, useCallback, useRef, useEffect } from "react";
 import { cn } from "@/lib/utils";
-import { Zap, RotateCcw, Trophy } from "lucide-react";
+import { Zap, RotateCcw, Trophy, Users } from "lucide-react";
+import { getFakeRanking, formatRanking } from "@/lib/fakeRanking";
 
 const STORAGE_KEY = "brainfeed-stroop-level";
 
@@ -165,31 +166,48 @@ export function StroopGame() {
             </div>
           )}
 
-          {phase === "success" && (
-            <div className="space-y-3">
-              <div className="flex items-center gap-2 text-sm text-green-400">
-                <Trophy className="w-4 h-4" />
-                <span className="font-medium">통과! {score}/{roundCount} 정답 🎉</span>
+          {phase === "success" && (() => {
+            const accuracy = score / roundCount;
+            const ranking = getFakeRanking(accuracy >= 0.95 ? "good" : "mid");
+            return (
+              <div className="space-y-3">
+                <div className="flex items-center gap-2 text-sm text-green-400">
+                  <Trophy className="w-4 h-4" />
+                  <span className="font-medium">통과! {score}/{roundCount} 정답 🎉</span>
+                </div>
+                <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-primary/5 border border-primary/20">
+                  <Users className="w-3.5 h-3.5 text-primary" />
+                  <span className="text-xs text-foreground font-medium">{formatRanking(ranking)}</span>
+                </div>
+                <p className="text-xs text-muted-foreground italic">"{ranking.taunt}"</p>
+                <p className="text-xs text-muted-foreground">
+                  다음 레벨: {getRoundCount(level)}문제, {(getTimePerRound(level) / 1000).toFixed(1)}초 제한
+                </p>
+                <button onClick={reset} className="flex items-center gap-2 text-xs px-3 py-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground transition-colors">
+                  <RotateCcw className="w-3 h-3" /> 다음 도전
+                </button>
               </div>
-              <p className="text-xs text-muted-foreground">
-                다음 레벨: {getRoundCount(level)}문제, {(getTimePerRound(level) / 1000).toFixed(1)}초 제한
-              </p>
-              <button onClick={reset} className="flex items-center gap-2 text-xs px-3 py-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground transition-colors">
-                <RotateCcw className="w-3 h-3" /> 다음 도전
-              </button>
-            </div>
-          )}
+            );
+          })()}
 
-          {phase === "fail" && (
-            <div className="space-y-3">
-              <p className="text-sm text-destructive font-medium">
-                {score}/{roundCount} — 80% 이상 맞춰야 통과!
-              </p>
-              <button onClick={reset} className="flex items-center gap-2 text-xs px-3 py-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground transition-colors">
-                <RotateCcw className="w-3 h-3" /> 다시 도전
-              </button>
-            </div>
-          )}
+          {phase === "fail" && (() => {
+            const ranking = getFakeRanking("bad");
+            return (
+              <div className="space-y-3">
+                <p className="text-sm text-destructive font-medium">
+                  {score}/{roundCount} — 80% 이상 맞춰야 통과!
+                </p>
+                <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-destructive/5 border border-destructive/20">
+                  <Users className="w-3.5 h-3.5 text-destructive" />
+                  <span className="text-xs text-foreground font-medium">{formatRanking(ranking)}</span>
+                </div>
+                <p className="text-xs text-muted-foreground italic">"{ranking.taunt}"</p>
+                <button onClick={reset} className="flex items-center gap-2 text-xs px-3 py-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground transition-colors">
+                  <RotateCcw className="w-3 h-3" /> 다시 도전
+                </button>
+              </div>
+            );
+          })()}
         </div>
       </div>
     </article>
