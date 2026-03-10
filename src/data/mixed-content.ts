@@ -1,4 +1,4 @@
-export type ContentType = "fact" | "quiz" | "quote" | "realorfake" | "vocab" | "thought";
+export type ContentType = "fact" | "quiz" | "quote" | "realorfake" | "vocab" | "thought" | "darkhumor" | "mystical";
 
 export interface QuizItem {
   type: "quiz";
