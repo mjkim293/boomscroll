@@ -495,6 +495,8 @@ const superpowers = [
 
 function RandomSuperpower() {
   const [power, setPower] = useState(() => superpowers[Math.floor(Math.random() * superpowers.length)]);
+  const [retries, setRetries] = useState(0);
+  const reroll = () => { setPower(superpowers[Math.floor(Math.random() * superpowers.length)]); setRetries(r => r + 1); };
 
   return (
     <FunWrapper emoji="⚡" label="오늘 부여받은 초능력">
@@ -503,7 +505,7 @@ function RandomSuperpower() {
         <p className="text-[10px] text-primary/70 font-medium">{power.rating}</p>
         <p className="text-xs text-muted-foreground mt-2 leading-relaxed">{power.usage}</p>
       </div>
-      <button onClick={() => setPower(superpowers[Math.floor(Math.random() * superpowers.length)])} className="mt-3 text-[10px] text-primary/60 active:text-primary">🔄 다른 초능력 뽑기</button>
+      <RetryButton retriesUsed={retries} onRetry={reroll} label="🔄 다른 초능력 뽑기" />
     </FunWrapper>
   );
 }
