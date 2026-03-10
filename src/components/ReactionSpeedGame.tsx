@@ -1,6 +1,7 @@
 import { useState, useRef, useCallback } from "react";
 import { cn } from "@/lib/utils";
-import { Zap, RotateCcw } from "lucide-react";
+import { Zap, RotateCcw, Users } from "lucide-react";
+import { getFakeRanking, formatRanking, type RankTier } from "@/lib/fakeRanking";
 
 const STORAGE_KEY = "brainfeed-reaction-best";
 
