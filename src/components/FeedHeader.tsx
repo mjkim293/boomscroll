@@ -17,6 +17,7 @@ interface FeedHeaderProps {
   activeCategory: Category | "all";
   onCategoryChange: (cat: Category | "all") => void;
   trashCount?: number;
+  honorificTitle?: string;
 }
 
 const categories: (Category | "all")[] = ["all", "science", "history", "psychology", "nature", "tech", "language"];
