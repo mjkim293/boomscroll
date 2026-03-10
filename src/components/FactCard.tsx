@@ -3,6 +3,7 @@ import { Heart, Share2, Bookmark, ChevronDown, ExternalLink, BookOpen } from "lu
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { InAppBrowser } from "@/components/InAppBrowser";
+import { WikiKeyword } from "@/components/WikiKeyword";
 
 const categoryColorMap: Record<string, string> = {
   science: "bg-category-science/15 text-category-science border-category-science/30",
