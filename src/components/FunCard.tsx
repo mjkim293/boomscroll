@@ -465,6 +465,8 @@ const expressions = [
 
 function ExpressionJudge() {
   const [expr, setExpr] = useState(() => expressions[Math.floor(Math.random() * expressions.length)]);
+  const [retries, setRetries] = useState(0);
+  const rescan = () => { setExpr(expressions[Math.floor(Math.random() * expressions.length)]); setRetries(r => r + 1); };
 
   return (
     <FunWrapper emoji="🎭" label="표정 판정기">
@@ -473,7 +475,7 @@ function ExpressionJudge() {
         <div className="text-5xl mb-2">{expr.face}</div>
         <p className="text-sm font-semibold text-foreground mb-1">{expr.desc}</p>
         <p className="text-xs text-primary/70 italic">💊 처방: {expr.advice}</p>
-        <button onClick={() => setExpr(expressions[Math.floor(Math.random() * expressions.length)])} className="mt-3 text-[10px] text-primary/60 active:text-primary">다시 스캔 (표정 바꿔보세요)</button>
+        <RetryButton retriesUsed={retries} onRetry={rescan} label="다시 스캔" />
       </div>
     </FunWrapper>
   );
