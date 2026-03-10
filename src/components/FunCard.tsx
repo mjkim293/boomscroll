@@ -185,7 +185,8 @@ const pastLives = [
 
 function PastLifeAnimal() {
   const [current, setCurrent] = useState<typeof pastLives[0] | null>(null);
-  const reveal = () => setCurrent(pastLives[Math.floor(Math.random() * pastLives.length)]);
+  const [retries, setRetries] = useState(0);
+  const reveal = () => { setCurrent(pastLives[Math.floor(Math.random() * pastLives.length)]); setRetries(r => r + 1); };
 
   return (
     <FunWrapper emoji="🔮" label="당신의 전생">
@@ -199,7 +200,7 @@ function PastLifeAnimal() {
           <h3 className="font-display font-bold text-sm text-foreground mb-2">당신은 전생에...</h3>
           <p className="text-base font-semibold text-primary mb-2">{current.animal}</p>
           <p className="text-xs text-muted-foreground leading-relaxed bg-secondary/50 rounded-lg px-3 py-2.5">{current.desc}</p>
-          <button onClick={reveal} className="mt-3 text-[10px] text-primary/60 active:text-primary">다른 전생 보기 (환생이 여러 번이었을 수 있으므로)</button>
+          <RetryButton retriesUsed={retries} onRetry={reveal} label="다른 전생 보기" />
         </div>
       )}
     </FunWrapper>
