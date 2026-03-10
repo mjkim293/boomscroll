@@ -8,6 +8,10 @@ import { VocabCard } from "@/components/VocabCard";
 import { ThoughtCard } from "@/components/ThoughtCard";
 import { DarkHumorCard } from "@/components/DarkHumorCard";
 import { MysticalCard } from "@/components/MysticalCard";
+import { SequentialTapGame } from "@/components/SequentialTapGame";
+import { ReactionSpeedGame } from "@/components/ReactionSpeedGame";
+import { SimonGame } from "@/components/SimonGame";
+import { StroopGame } from "@/components/StroopGame";
 import { facts, Category, Fact } from "@/data/facts";
 import { allMixedContent, MixedContent } from "@/data/mixed-content";
 
@@ -84,6 +88,16 @@ function renderFeedItem(item: FeedItem) {
       return <DarkHumorCard key={item.uid} item={mixed} />;
     case "mystical":
       return <MysticalCard key={item.uid} item={mixed} />;
+    case "game":
+      if (mixed.type === "game") {
+        switch (mixed.gameType) {
+          case "sequential": return <SequentialTapGame key={item.uid} />;
+          case "reaction": return <ReactionSpeedGame key={item.uid} />;
+          case "simon": return <SimonGame key={item.uid} />;
+          case "stroop": return <StroopGame key={item.uid} />;
+        }
+      }
+      return null;
     default:
       return null;
   }
