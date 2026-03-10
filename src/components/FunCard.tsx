@@ -439,16 +439,7 @@ function RandomSuperpower() {
 }
 
 // ====== 12. ABSURD HOROSCOPE ======
-const horoscopes = [
-  "오늘 왼쪽 눈이 먼저 떠진다면, 주식을 사지 마세요. 오른쪽이면 사도 됩니다. (책임 안 짐)",
-  "오후 3시에서 4시 사이에 누군가 당신의 이름을 부를 것입니다. 무시하세요. 그건 과거의 당신입니다.",
-  "오늘 빨간색 옷을 입은 사람을 만나면 행운이 옵니다. 안 만나면 내일로 이월됩니다.",
-  "당신의 수호 행성이 오늘 '자유 시간'을 선언했습니다. 아무 일도 일어나지 않을 예정입니다.",
-  "커피를 마시면 영감이, 차를 마시면 평온이 옵니다. 물을 마시면 건강해집니다. (이건 진짜)",
-  "오늘 엘리베이터에서 만나는 세 번째 사람이 당신의 운명과 관련이 있습니다. (관련 없을 수도 있음)",
-  "달이 당신에게 보내는 메시지: '좀 쉬어라.'",
-  "오늘의 럭키 넘버: 7. 근데 솔직히 매일 7입니다.",
-];
+// horoscopes imported from data file
 
 function AbsurdHoroscope() {
   const [text] = useState(() => horoscopes[Math.floor(Math.random() * horoscopes.length)]);
