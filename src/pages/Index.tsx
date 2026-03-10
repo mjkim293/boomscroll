@@ -8,6 +8,8 @@ import { VocabCard } from "@/components/VocabCard";
 import { ThoughtCard } from "@/components/ThoughtCard";
 import { DarkHumorCard } from "@/components/DarkHumorCard";
 import { MysticalCard } from "@/components/MysticalCard";
+import { MinorKnowledgeCard } from "@/components/MinorKnowledgeCard";
+import { DeductionCard } from "@/components/DeductionCard";
 import { SequentialTapGame } from "@/components/SequentialTapGame";
 import { ReactionSpeedGame } from "@/components/ReactionSpeedGame";
 import { SimonGame } from "@/components/SimonGame";
