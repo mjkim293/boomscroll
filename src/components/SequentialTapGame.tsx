@@ -148,29 +148,46 @@ export function SequentialTapGame() {
             </div>
           )}
 
-          {phase === "success" && (
-            <div className="space-y-3">
-              <div className="flex items-center gap-2 text-sm text-green-400">
-                <Trophy className="w-4 h-4" />
-                <span className="font-medium">통과! {(elapsed / 1000).toFixed(2)}초</span>
+          {phase === "success" && (() => {
+            const tier = elapsed < 3000 ? "good" as const : elapsed < 5000 ? "mid" as const : "bad" as const;
+            const ranking = getFakeRanking(tier);
+            return (
+              <div className="space-y-3">
+                <div className="flex items-center gap-2 text-sm text-green-400">
+                  <Trophy className="w-4 h-4" />
+                  <span className="font-medium">통과! {(elapsed / 1000).toFixed(2)}초</span>
+                </div>
+                <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-primary/5 border border-primary/20">
+                  <Users className="w-3.5 h-3.5 text-primary" />
+                  <span className="text-xs text-foreground font-medium">{formatRanking(ranking)}</span>
+                </div>
+                <p className="text-xs text-muted-foreground italic">"{ranking.taunt}"</p>
+                <p className="text-xs text-muted-foreground">
+                  다음 레벨: 버튼 {getButtonCount(level)}개, 제한시간 {(getTimeLimit(level) / 1000).toFixed(1)}초
+                </p>
+                <button onClick={reset} className="flex items-center gap-2 text-xs px-3 py-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground transition-colors">
+                  <RotateCcw className="w-3 h-3" /> 다음 도전
+                </button>
               </div>
-              <p className="text-xs text-muted-foreground">
-                다음 레벨: 버튼 {getButtonCount(level)}개, 제한시간 {(getTimeLimit(level) / 1000).toFixed(1)}초
-              </p>
-              <button onClick={reset} className="flex items-center gap-2 text-xs px-3 py-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground transition-colors">
-                <RotateCcw className="w-3 h-3" /> 다음 도전
-              </button>
-            </div>
-          )}
+            );
+          })()}
 
-          {phase === "fail" && (
-            <div className="space-y-3">
-              <p className="text-sm text-destructive font-medium">실패! 😤</p>
-              <button onClick={reset} className="flex items-center gap-2 text-xs px-3 py-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground transition-colors">
-                <RotateCcw className="w-3 h-3" /> 다시 도전
-              </button>
-            </div>
-          )}
+          {phase === "fail" && (() => {
+            const ranking = getFakeRanking("bad");
+            return (
+              <div className="space-y-3">
+                <p className="text-sm text-destructive font-medium">실패! 😤</p>
+                <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-destructive/5 border border-destructive/20">
+                  <Users className="w-3.5 h-3.5 text-destructive" />
+                  <span className="text-xs text-foreground font-medium">{formatRanking(ranking)}</span>
+                </div>
+                <p className="text-xs text-muted-foreground italic">"{ranking.taunt}"</p>
+                <button onClick={reset} className="flex items-center gap-2 text-xs px-3 py-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground transition-colors">
+                  <RotateCcw className="w-3 h-3" /> 다시 도전
+                </button>
+              </div>
+            );
+          })()}
         </div>
       </div>
     </article>

@@ -104,19 +104,28 @@ export function ReactionSpeedGame() {
             </div>
           )}
 
-          {phase === "result" && (
-            <div className="space-y-3">
-              <div className="text-center py-4 rounded-lg bg-secondary/50 border border-border">
-                <p className="text-3xl font-mono font-bold text-primary">{reactionMs}ms</p>
-                <p className={cn("text-sm mt-1", getRating(reactionMs).color)}>
-                  {getRating(reactionMs).text}
-                </p>
+          {phase === "result" && (() => {
+            const tier: RankTier = reactionMs < 250 ? "good" : reactionMs < 350 ? "mid" : "bad";
+            const ranking = getFakeRanking(tier);
+            return (
+              <div className="space-y-3">
+                <div className="text-center py-4 rounded-lg bg-secondary/50 border border-border">
+                  <p className="text-3xl font-mono font-bold text-primary">{reactionMs}ms</p>
+                  <p className={cn("text-sm mt-1", getRating(reactionMs).color)}>
+                    {getRating(reactionMs).text}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-primary/5 border border-primary/20">
+                  <Users className="w-3.5 h-3.5 text-primary" />
+                  <span className="text-xs text-foreground font-medium">{formatRanking(ranking)}</span>
+                </div>
+                <p className="text-xs text-muted-foreground italic">"{ranking.taunt}"</p>
+                <button onClick={reset} className="flex items-center gap-2 text-xs px-3 py-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground transition-colors">
+                  <RotateCcw className="w-3 h-3" /> 다시 도전
+                </button>
               </div>
-              <button onClick={reset} className="flex items-center gap-2 text-xs px-3 py-1.5 rounded-lg border border-border text-muted-foreground hover:text-foreground transition-colors">
-                <RotateCcw className="w-3 h-3" /> 다시 도전
-              </button>
-            </div>
-          )}
+            );
+          })()}
         </div>
       </div>
     </article>
