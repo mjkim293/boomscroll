@@ -22,16 +22,19 @@ import { SwipeableCard } from "@/components/SwipeableCard";
 import { SupportCard } from "@/components/SupportCard";
 import { MilestoneCard, getMilestoneForIndex } from "@/components/MilestoneCard";
 import { ReviewQuizCard } from "@/components/ReviewQuizCard";
+import { FunCard } from "@/components/FunCard";
 import { facts, Category, Fact } from "@/data/facts";
 import { allMixedContent, MixedContent } from "@/data/mixed-content";
 import { useTrash } from "@/hooks/useTrash";
 import { useReviewSystem, ReviewQuiz } from "@/hooks/useReviewSystem";
+import { useFunCards, FunCardType } from "@/hooks/useFunCards";
 
 type FeedItem =
   | { kind: "fact"; data: Fact; uid: string }
   | { kind: "mixed"; data: MixedContent; uid: string }
   | { kind: "review"; data: ReviewQuiz; uid: string }
-  | { kind: "reshow"; data: Fact; uid: string };
+  | { kind: "reshow"; data: Fact; uid: string }
+  | { kind: "fun"; data: FunCardType; uid: string };
 
 function shuffleArray<T>(arr: T[]): T[] {
   const shuffled = [...arr];
@@ -115,9 +118,11 @@ const Index = () => {
   const batchCounter = useRef(1);
   const { addToTrash, trash } = useTrash();
   const review = useReviewSystem();
+  const funCards = useFunCards();
   const cardsSinceLastReview = useRef(0);
+  const funCardInserted = useRef(false);
 
-  // Track seen facts via IntersectionObserver
+  // Track seen facts
   const observedCards = useRef<Set<string>>(new Set());
 
   const loadMore = useCallback(() => {
@@ -160,6 +165,22 @@ const Index = () => {
         }
       }
 
+      // Inject a fun card once per batch (if not yet shown today)
+      if (!funCardInserted.current) {
+        const funType = funCards.getAvailableFunCard();
+        if (funType) {
+          // Insert at a random position in the batch
+          const pos = Math.floor(Math.random() * Math.min(enriched.length, 8)) + 3;
+          enriched.splice(pos, 0, {
+            kind: "fun",
+            data: funType,
+            uid: `fun-${funType}-${Date.now()}`,
+          });
+          funCards.markShown(funType);
+          funCardInserted.current = true;
+        }
+      }
+
       setFeed((prev) => [...prev, ...enriched]);
       setLoading(false);
     }, 300);
@@ -194,8 +215,8 @@ const Index = () => {
   }, [loadMore, loading]);
 
   const handleSwipeLeft = (item: FeedItem) => {
-    if (item.kind === "review") return;
-    addToTrash({ uid: item.uid, kind: item.kind === "reshow" ? "fact" : item.kind, data: item.data });
+    if (item.kind === "review" || item.kind === "fun") return;
+    addToTrash({ uid: item.uid, kind: item.kind === "reshow" ? "fact" : item.kind, data: item.data as Fact | MixedContent });
   };
 
   return (
@@ -219,6 +240,8 @@ const Index = () => {
                   onWrong={review.handleWrong}
                   honorificTitle={review.honorificTitle}
                 />
+              ) : item.kind === "fun" ? (
+                <FunCard type={item.data as FunCardType} />
               ) : (
                 <SwipeableCard onSwipeLeft={() => handleSwipeLeft(item)}>
                   {renderFeedItemContent(item)}
