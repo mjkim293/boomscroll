@@ -12,6 +12,8 @@ import { MinorKnowledgeCard } from "@/components/MinorKnowledgeCard";
 import { DeductionCard } from "@/components/DeductionCard";
 import { PaintingQuizCard } from "@/components/PaintingQuizCard";
 import { NovelQuizCard } from "@/components/NovelQuizCard";
+import { HieroglyphLearnCard } from "@/components/HieroglyphLearnCard";
+import { HieroglyphQuizCard } from "@/components/HieroglyphQuizCard";
 import { SequentialTapGame } from "@/components/SequentialTapGame";
 import { ReactionSpeedGame } from "@/components/ReactionSpeedGame";
 import { SimonGame } from "@/components/SimonGame";
