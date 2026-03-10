@@ -619,14 +619,7 @@ function ExcuseGenerator() {
   );
 }
 
-// ====== 18. CONSPIRACY THEORY ======
-const conspiracies = [
-  { theory: "고양이는 사실 외계 정보요원이다", evidence: "항상 높은 곳에서 감시하고, 인터넷을 장악했으며, 어떤 언어도 이해하지만 대답을 거부합니다.", probability: "47%" },
-  { theory: "월요일은 원래 존재하지 않았다", evidence: "고대 달력에 월요일이 없었다는 (가짜) 기록이 있으며, 모든 인류가 본능적으로 월요일을 거부합니다.", probability: "23%" },
-  { theory: "양말은 세탁기 내부의 웜홀로 사라진다", evidence: "세탁 후 양말이 짝을 잃는 현상은 물리학으로 설명 불가능합니다.", probability: "89%" },
-  { theory: "와이파이는 사실 눈에 안 보이는 스파게티이다", evidence: "이탈리아에서 발명되었다는 (거짓) 증거와 얽히면 느려진다는 공통점.", probability: "12%" },
-  { theory: "잠잘 때 갑자기 떨어지는 느낌은 시뮬레이션 버그이다", evidence: "너무 규칙적이고, 모든 인류가 경험하며, 패치되지 않습니다.", probability: "51%" },
-];
+// conspiracies imported from data file
 
 function ConspiracyTheory() {
   const [c] = useState(() => conspiracies[Math.floor(Math.random() * conspiracies.length)]);
