@@ -400,7 +400,7 @@ function FutureNote() {
             type="text"
             value={note}
             onChange={(e) => setNote(e.target.value)}
-            placeholder="예: 오늘 배운 거 복습해라 이 바보야"
+            placeholder="예: 내일도 쓸데없는 지식 수집해라 이 바보야"
             className="w-full text-sm px-3 py-2 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary/50"
             maxLength={100}
           />
