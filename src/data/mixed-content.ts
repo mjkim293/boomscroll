@@ -1,7 +1,8 @@
 import { MinorKnowledgeItem, DeductionItem, allMinorContent, deductions } from "./minor-knowledge";
 import { PaintingQuizItem, NovelQuizItem, paintingQuizzes, novelQuizzes } from "./art-literature";
-export type { MinorKnowledgeItem, DeductionItem, PaintingQuizItem, NovelQuizItem };
-export type ContentType = "fact" | "quiz" | "quote" | "realorfake" | "vocab" | "thought" | "darkhumor" | "mystical" | "game" | "minor" | "deduction" | "painting" | "novel";
+import { HieroglyphLearnItem, HieroglyphQuizItem, hieroglyphLessons, hieroglyphQuizzes } from "./hieroglyphs";
+export type { MinorKnowledgeItem, DeductionItem, PaintingQuizItem, NovelQuizItem, HieroglyphLearnItem, HieroglyphQuizItem };
+export type ContentType = "fact" | "quiz" | "quote" | "realorfake" | "vocab" | "thought" | "darkhumor" | "mystical" | "game" | "minor" | "deduction" | "painting" | "novel" | "hieroglyph" | "hieroglyphQuiz";
 
 export interface GameItem {
   type: "game";
