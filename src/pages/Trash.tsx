@@ -29,6 +29,8 @@ function getItemPreview(entry: TrashEntry): { emoji: string; title: string; subt
     case "deduction": return { emoji: mixed.emoji, title: mixed.scenario.slice(0, 40) + "...", subtitle: "추리 퀴즈" };
     case "painting": return { emoji: mixed.emoji, title: mixed.title, subtitle: "명화 퀴즈" };
     case "novel": return { emoji: mixed.emoji, title: mixed.question.slice(0, 40) + "...", subtitle: "문학 퀴즈" };
+    case "hieroglyph": return { emoji: mixed.emoji, title: mixed.title, subtitle: "상형문자 배우기" };
+    case "hieroglyphQuiz": return { emoji: mixed.emoji, title: mixed.question.slice(0, 40) + "...", subtitle: "상형문자 해독" };
     default: return { emoji: "📄", title: "콘텐츠", subtitle: "" };
   }
 }
