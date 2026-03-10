@@ -84,6 +84,8 @@ function renderFeedItemContent(item: FeedItem) {
         }
       }
       return null;
+    case "minor": return <MinorKnowledgeCard item={mixed} />;
+    case "deduction": return <DeductionCard item={mixed} />;
     default: return null;
   }
 }
