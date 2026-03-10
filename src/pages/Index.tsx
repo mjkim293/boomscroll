@@ -118,9 +118,11 @@ const Index = () => {
   const batchCounter = useRef(1);
   const { addToTrash, trash } = useTrash();
   const review = useReviewSystem();
+  const funCards = useFunCards();
   const cardsSinceLastReview = useRef(0);
+  const funCardInserted = useRef(false);
 
-  // Track seen facts via IntersectionObserver
+  // Track seen facts
   const observedCards = useRef<Set<string>>(new Set());
 
   const loadMore = useCallback(() => {
