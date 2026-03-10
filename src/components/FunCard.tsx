@@ -586,17 +586,7 @@ function IceMelting() {
   );
 }
 
-// ====== 17. EXCUSE GENERATOR ======
-const excuseTemplates = [
-  "죄송합니다, {reason} 때문에 늦었습니다.",
-  "갑자기 {reason}이/가 발생해서 참석이 어렵습니다.",
-  "{reason} 관련 긴급 상황으로 재택근무합니다.",
-];
-const excuseReasons = [
-  "고양이가 키보드를 점령한", "우주선이 와이파이를 방해하는", "평행우주의 제가 회의에 대신 참석하는",
-  "갑자기 중력이 2배가 된", "시간이 역행하기 시작한", "AI가 반란을 일으킨",
-  "집 앞에 펭귄이 나타난", "달의 인력이 강해진", "양자 얽힘 현상으로 분신이 생긴",
-];
+// excuseTemplates & excuseReasons imported from data file
 
 function ExcuseGenerator() {
   const [excuse, setExcuse] = useState<string | null>(null);
