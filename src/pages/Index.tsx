@@ -137,47 +137,28 @@ const Index = () => {
       for (const item of newBatch) {
         enriched.push(item);
         cardsSinceLastReview.current++;
+        cardsSinceLastFun.current++;
 
-        // Every 7-ish cards, try to inject a review quiz or reshow
+        // Every 7 cards, try review quiz or reshow
         if (cardsSinceLastReview.current >= 7) {
-          // First try reshow (wrong answers get priority)
           const reshow = review.popReshow();
           if (reshow) {
-            enriched.push({
-              kind: "reshow",
-              data: reshow,
-              uid: `reshow-${reshow.id}-${Date.now()}`,
-            });
+            enriched.push({ kind: "reshow", data: reshow, uid: `reshow-${reshow.id}-${Date.now()}` });
             cardsSinceLastReview.current = 0;
             continue;
           }
-
-          // Then try a review quiz
           const quiz = review.tryGenerateReviewQuiz();
           if (quiz) {
-            enriched.push({
-              kind: "review",
-              data: quiz,
-              uid: `review-${quiz.id}`,
-            });
+            enriched.push({ kind: "review", data: quiz, uid: `review-${quiz.id}` });
             cardsSinceLastReview.current = 0;
           }
         }
-      }
 
-      // Inject a fun card once per batch (if not yet shown today)
-      if (!funCardInserted.current) {
-        const funType = funCards.getAvailableFunCard();
-        if (funType) {
-          // Insert at a random position in the batch
-          const pos = Math.floor(Math.random() * Math.min(enriched.length, 8)) + 3;
-          enriched.splice(pos, 0, {
-            kind: "fun",
-            data: funType,
-            uid: `fun-${funType}-${Date.now()}`,
-          });
-          funCards.markShown(funType);
-          funCardInserted.current = true;
+        // Every ~12 cards, inject a fun card
+        if (cardsSinceLastFun.current >= 10 + Math.floor(Math.random() * 5)) {
+          const funType = funCards.getRandomFunCard();
+          enriched.push({ kind: "fun", data: funType, uid: `fun-${funType}-${Date.now()}-${Math.random()}` });
+          cardsSinceLastFun.current = 0;
         }
       }
 
