@@ -240,6 +240,8 @@ const Index = () => {
                   onWrong={review.handleWrong}
                   honorificTitle={review.honorificTitle}
                 />
+              ) : item.kind === "fun" ? (
+                <FunCard type={item.data as FunCardType} />
               ) : (
                 <SwipeableCard onSwipeLeft={() => handleSwipeLeft(item)}>
                   {renderFeedItemContent(item)}
