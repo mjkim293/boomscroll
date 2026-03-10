@@ -183,16 +183,7 @@ function PastLifeAnimal() {
 }
 
 // ====== 4. USELESS STATS ======
-const uselessStats = [
-  () => ({ label: "현재 멸종 위험도", value: `${(Math.random() * 0.001).toFixed(6)}%`, note: "소행성 충돌 기준" }),
-  () => ({ label: "가장 가까운 공룡", value: ["트리케라톱스", "벨로키랍토르", "스테고사우루스"][Math.floor(Math.random() * 3)], note: "DNA 유사도 0.00001% 기준" }),
-  () => ({ label: "우주에서의 이동 속도", value: `${(Math.random() * 100 + 600).toFixed(1)}km/s`, note: "자전+공전+은하 이동 합산" }),
-  () => ({ label: "오늘 깜빡인 횟수", value: `약 ${Math.floor(Math.random() * 5000 + 8000)}회`, note: "분당 15-20회 추정" }),
-  () => ({ label: "현재 뇌 온도", value: `${(36.5 + Math.random() * 1.5).toFixed(1)}°C`, note: "생각하면 올라감 (진짜)" }),
-  () => ({ label: "평행우주 직업", value: ["우주 택배기사", "화성 부동산 중개인", "양자 요리사", "시간여행 가이드"][Math.floor(Math.random() * 4)], note: "다중우주 이론 기반 (아님)" }),
-  () => ({ label: "장내 미생물 만족도", value: `${Math.floor(Math.random() * 40 + 60)}%`, note: "마지막 식사에 좌우됨" }),
-  () => ({ label: "현재 카리스마 수치", value: `${Math.floor(Math.random() * 60 + 40)}/100`, note: "정확도: 의심스러움" }),
-];
+// uselessStats imported from data file
 
 function UselessStats() {
   const [stats, setStats] = useState(() => [0, 1, 2].map(() => uselessStats[Math.floor(Math.random() * uselessStats.length)]()));
