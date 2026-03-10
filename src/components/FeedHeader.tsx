@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Category, categoryLabels, categoryEmojis } from "@/data/facts";
 import { cn } from "@/lib/utils";
 import { WikiSettings } from "@/components/WikiSettings";
+import type { AffinityLevel } from "@/hooks/useDevAffinity";
 
 const categoryColorMap: Record<string, string> = {
   science: "border-category-science/50 text-category-science bg-category-science/10",
@@ -18,11 +19,14 @@ interface FeedHeaderProps {
   onCategoryChange: (cat: Category | "all") => void;
   trashCount?: number;
   honorificTitle?: string;
+  affinityLevel?: AffinityLevel;
+  affinityProgress?: number;
+  affinityNextLevel?: AffinityLevel | null;
 }
 
 const categories: (Category | "all")[] = ["all", "science", "history", "psychology", "nature", "tech", "language"];
 
-export function FeedHeader({ activeCategory, onCategoryChange, trashCount = 0, honorificTitle }: FeedHeaderProps) {
+export function FeedHeader({ activeCategory, onCategoryChange, trashCount = 0, honorificTitle, affinityLevel, affinityProgress = 0, affinityNextLevel }: FeedHeaderProps) {
   const navigate = useNavigate();
 
   return (
@@ -37,7 +41,22 @@ export function FeedHeader({ activeCategory, onCategoryChange, trashCount = 0, h
             </p>
           )}
         </div>
-        <div className="ml-auto flex items-center gap-1">
+        {affinityLevel && (
+          <div className="flex items-center gap-1.5 shrink-0">
+            <div className="text-right">
+              <p className="text-[10px] text-muted-foreground leading-tight">
+                {affinityLevel.emoji} {affinityLevel.name}
+              </p>
+              <div className="w-16 h-1 bg-secondary rounded-full mt-0.5 overflow-hidden">
+                <div
+                  className="h-full bg-primary/60 rounded-full transition-all duration-500"
+                  style={{ width: `${Math.min(affinityProgress, 100)}%` }}
+                />
+              </div>
+            </div>
+          </div>
+        )}
+        <div className="flex items-center gap-1">
           <WikiSettings />
           <button
             onClick={() => navigate("/trash")}
