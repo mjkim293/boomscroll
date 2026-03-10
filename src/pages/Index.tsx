@@ -223,12 +223,12 @@ const Index = () => {
               {item.kind === "review" ? (
                 <ReviewQuizCard
                   quiz={item.data as ReviewQuiz}
-                  onCorrect={review.handleCorrect}
+                  onCorrect={(q) => { review.handleCorrect(q); affinity.addQuizCorrect(); }}
                   onWrong={review.handleWrong}
                   honorificTitle={review.honorificTitle}
                 />
               ) : item.kind === "fun" ? (
-                <FunCard type={item.data as FunCardType} />
+                <FunCard type={item.data as FunCardType} affinityLevel={affinity.currentLevel.level} />
               ) : (
                 <SwipeableCard onSwipeLeft={() => handleSwipeLeft(item)}>
                   {renderFeedItemContent(item)}
