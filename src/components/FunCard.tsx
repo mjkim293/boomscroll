@@ -772,6 +772,259 @@ function AbsurdDebate() {
   );
 }
 
+// ====== 21. DEV TMI ======
+const devTmis = [
+  { emoji: "🧠", tmi: "개발자의 MBTI: INTP (놀랍지 않죠)", category: "성격" },
+  { emoji: "☕", tmi: "이 앱을 만들면서 커피 47잔을 마셨습니다. 아메리카노 only.", category: "개발" },
+  { emoji: "🌙", tmi: "이 Fun 카드 코너는 새벽 3시에 '이거 개웃기겠다'라는 생각으로 만들었습니다", category: "개발" },
+  { emoji: "🐱", tmi: "고양이 집사입니다. 코딩할 때 키보드 위에 올라옴. 매번.", category: "일상" },
+  { emoji: "📚", tmi: "위키피디아 토끼굴에 빠지면 평균 2시간을 잃습니다. 이 앱은 그 습관의 산물입니다.", category: "취미" },
+  { emoji: "🍜", tmi: "라면은 반드시 신라면 + 계란. 협상 불가.", category: "음식" },
+  { emoji: "😴", tmi: "이 앱의 절반은 '자야 하는데 코딩이 재밌어서' 만들어졌습니다", category: "개발" },
+  { emoji: "🎵", tmi: "코딩할 때 BGM: 로파이 힙합 or 한스 짐머. 중간은 없음.", category: "취미" },
+  { emoji: "🤓", tmi: "이 앱을 만든 이유: SNS 하면서 '이 시간에 뭔가 배우면 좋겠다'고 생각한 게 시작", category: "개발" },
+  { emoji: "🧩", tmi: "수학 문제 푸는 게 취미입니다. 네, 진짜로요.", category: "취미" },
+  { emoji: "🌶️", tmi: "매운 음식을 못 먹는 INTP입니다. Ne가 향신료를 거부합니다.", category: "음식" },
+  { emoji: "💻", tmi: "모니터 3개 씁니다. 하나는 코드, 하나는 Stack Overflow, 하나는 유튜브 (솔직)", category: "개발" },
+  { emoji: "📱", tmi: "이 앱을 테스트한다며 2시간 동안 자기가 만든 퀴즈를 풀었습니다", category: "개발" },
+  { emoji: "🛌", tmi: "인생 목표: 누워서 돈 벌기. 이 앱이 그 첫걸음입니다. (아마)", category: "인생" },
+  { emoji: "🎮", tmi: "게임 장르 취향: 전략/퍼즐 > 액션. 총 쏘는 것보다 머리 쓰는 게 좋음.", category: "취미" },
+  { emoji: "🐈‍⬛", tmi: "버그를 발견하면 '이것도 기능이다'라고 우기는 타입입니다", category: "개발" },
+  { emoji: "🤔", tmi: "샤워할 때 최고의 아이디어가 떠오릅니다. 방수 노트북이 필요합니다.", category: "일상" },
+  { emoji: "📊", tmi: "INTP답게 이 앱의 모든 기능에 대해 3시간 분석 → 30분 구현 패턴입니다", category: "성격" },
+  { emoji: "🍕", tmi: "피자 토핑 논쟁에서는 '파인애플 허용파'입니다. 논쟁 환영.", category: "음식" },
+  { emoji: "💤", tmi: "이 앱의 '아무 의미 없는 타이머'를 직접 3번 돌려보고 혼자 웃었습니다", category: "개발" },
+  { emoji: "🧪", tmi: "Ti 유저라서 '이게 왜 되지?'보다 '이게 왜 안 되지?'를 더 자주 말합니다", category: "성격" },
+  { emoji: "🌍", tmi: "여행 스타일: 관광지 X, 현지 골목 탐험 + 이상한 박물관 찾기", category: "취미" },
+  { emoji: "📝", tmi: "To-do 리스트를 만드는 것 자체를 to-do 리스트에 넣는 사람입니다", category: "성격" },
+  { emoji: "🎬", tmi: "영화 볼 때 과학적 오류를 찾으면 못 참습니다. '저건 물리법칙 위반인데...'", category: "취미" },
+  { emoji: "🖤", tmi: "이 앱의 다크모드를 먼저 만들고 라이트모드는 나중에 만들었습니다. 당연하잖아요.", category: "개발" },
+];
+
+function DevTMI() {
+  const [tmi, setTmi] = useState(() => devTmis[Math.floor(Math.random() * devTmis.length)]);
+  const [liked, setLiked] = useState(false);
+
+  return (
+    <FunWrapper emoji="👨‍💻" label="개발자 TMI">
+      <div className="bg-secondary/50 rounded-lg px-3 py-3">
+        <div className="flex items-start gap-2">
+          <span className="text-xl">{tmi.emoji}</span>
+          <div className="flex-1">
+            <p className="text-sm text-foreground leading-relaxed">{tmi.tmi}</p>
+            <span className="text-[10px] text-primary/60 font-medium mt-1 inline-block">#{tmi.category}</span>
+          </div>
+        </div>
+      </div>
+      <div className="flex items-center justify-between mt-3">
+        <button
+          onClick={() => setLiked(!liked)}
+          className={cn("text-xs flex items-center gap-1 transition-colors", liked ? "text-red-400" : "text-muted-foreground active:text-red-400")}
+        >
+          {liked ? "❤️ 공감됨" : "🤍 공감"}
+        </button>
+        <button onClick={() => setTmi(devTmis[Math.floor(Math.random() * devTmis.length)])} className="text-[10px] text-primary/60 active:text-primary">
+          다른 TMI 보기
+        </button>
+      </div>
+    </FunWrapper>
+  );
+}
+
+// ====== 22. DEV QUIZ ======
+const devQuizzes = [
+  { question: "개발자가 가장 좋아하는 음식은?", options: ["라면 🍜", "피자 🍕", "초밥 🍣", "삼겹살 🥓"], answer: 0, reaction: "INTP는 조리 시간 최소화를 추구합니다." },
+  { question: "개발자의 수면 시간은?", options: ["6시간 미만", "6-7시간", "7-8시간", "규칙적이지 않음"], answer: 3, reaction: "INTP의 수면 패턴은 양자역학만큼 예측 불가능합니다." },
+  { question: "개발자가 가장 싫어하는 것은?", options: ["아침 회의", "불필요한 사교", "정리정돈", "잡담 전화"], answer: 1, reaction: "에너지 드레인 1순위: 의미 없는 스몰토크" },
+  { question: "개발자가 이 앱에서 가장 좋아하는 코너는?", options: ["팩트 카드", "복습 퀴즈", "Fun 카드", "생각의 불씨"], answer: 2, reaction: "네, 자기가 만든 어처구니없는 코너를 제일 좋아합니다." },
+  { question: "개발자의 유형은?", options: ["아침형 인간", "저녁형 인간", "새벽형 인간", "항시형 인간"], answer: 2, reaction: "새벽 2-5시가 골든타임. 세상이 조용할 때 Ti가 활성화됩니다." },
+  { question: "개발자가 코딩할 때 마시는 것은?", options: ["아메리카노", "에너지 드링크", "녹차", "물"], answer: 0, reaction: "아이스 아메리카노. 겨울에도. 협상 불가." },
+  { question: "개발자의 브라우저 탭 수는?", options: ["5개 이하", "10-20개", "30-50개", "세는 걸 포기함"], answer: 3, reaction: "INTP의 Ne가 열어놓은 탭 = 사고의 분기점들. 절대 닫으면 안 됩니다." },
+  { question: "개발자가 가장 많이 하는 말은?", options: ["'이거 재밌다'", "'잠깐만'", "'왜 안 되지'", "'거의 다 됐어'"], answer: 2, reaction: "'왜 안 되지' 다음에 오는 건 '아 이거였어' (3시간 후)" },
+];
+
+function DevQuiz() {
+  const [quiz] = useState(() => devQuizzes[Math.floor(Math.random() * devQuizzes.length)]);
+  const [selected, setSelected] = useState<number | null>(null);
+
+  const isCorrect = selected === quiz.answer;
+
+  return (
+    <FunWrapper emoji="🎯" label="개발자 취향 퀴즈">
+      <p className="text-sm font-semibold text-foreground mb-3">{quiz.question}</p>
+      <div className="space-y-2">
+        {quiz.options.map((opt, i) => (
+          <button
+            key={i}
+            onClick={() => setSelected(i)}
+            disabled={selected !== null}
+            className={cn(
+              "w-full text-left text-xs px-3 py-2.5 rounded-xl border transition-all",
+              selected !== null
+                ? i === quiz.answer
+                  ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-400"
+                  : selected === i
+                    ? "border-destructive/50 bg-destructive/10 text-destructive"
+                    : "border-border/50 text-muted-foreground/50"
+                : "border-border text-foreground active:border-primary/50"
+            )}
+          >
+            {opt}
+          </button>
+        ))}
+      </div>
+      {selected !== null && (
+        <div className={cn("mt-3 rounded-xl px-3 py-2.5 text-xs animate-fade-in", isCorrect ? "bg-emerald-500/10 border border-emerald-500/20" : "bg-secondary/50 border border-border")}>
+          <p className="font-semibold mb-1">{isCorrect ? "🎉 정답! 우리 통했다!" : "😅 아쉽!"}</p>
+          <p className="text-muted-foreground">{quiz.reaction}</p>
+        </div>
+      )}
+    </FunWrapper>
+  );
+}
+
+// ====== 23. DEV FEEDBACK ======
+const devQuestions = [
+  "이 앱에서 가장 마음에 드는 코너는?",
+  "어떤 콘텐츠가 더 있으면 좋겠어요?",
+  "이 앱 한줄평을 남겨주세요!",
+  "개발자에게 하고 싶은 말은?",
+  "이 앱을 친구에게 뭐라고 소개하겠어요?",
+];
+
+function DevFeedback() {
+  const [question] = useState(() => devQuestions[Math.floor(Math.random() * devQuestions.length)]);
+  const [input, setInput] = useState("");
+  const [sent, setSent] = useState(false);
+
+  const devResponses = [
+    "읽었습니다. 눈물이 납니다. 🥹",
+    "개발자가 이 메시지를 보고 3분간 미소지었습니다.",
+    "감사합니다. 커피 한 잔의 힘이 됩니다. ☕",
+    "INTP는 칭찬에 약합니다. 효과적입니다.",
+    "이 메시지는 개발자의 도파민 수치를 14% 올렸습니다.",
+  ];
+
+  const send = () => {
+    if (!input.trim()) return;
+    // Save to localStorage as a simple log
+    const logs = JSON.parse(localStorage.getItem("dev-feedback") || "[]");
+    logs.push({ q: question, a: input, date: new Date().toISOString() });
+    localStorage.setItem("dev-feedback", JSON.stringify(logs));
+    setSent(true);
+  };
+
+  return (
+    <FunWrapper emoji="💬" label="개발자에게 한마디">
+      {sent ? (
+        <div className="text-center animate-fade-in">
+          <div className="text-3xl mb-2">📬</div>
+          <p className="text-sm text-foreground font-medium mb-1">전달 완료!</p>
+          <p className="text-xs text-muted-foreground italic">
+            "{devResponses[Math.floor(Math.random() * devResponses.length)]}"
+          </p>
+        </div>
+      ) : (
+        <div>
+          <p className="text-sm font-semibold text-foreground mb-2">{question}</p>
+          <input
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="솔직하게 말해주세요 (개발자는 강합니다)"
+            className="w-full text-sm px-3 py-2 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary/50"
+            maxLength={200}
+          />
+          <div className="flex items-center justify-between mt-2">
+            <p className="text-[10px] text-muted-foreground/50">익명이지만 개발자가 진짜 읽습니다</p>
+            <button onClick={send} className="text-xs font-medium px-4 py-1.5 rounded-full border border-primary/50 text-primary active:scale-95 active:bg-primary/10 transition-all">
+              보내기 📮
+            </button>
+          </div>
+        </div>
+      )}
+    </FunWrapper>
+  );
+}
+
+// ====== 24. DEV VOTE ======
+const devVoteTopics = [
+  {
+    question: "다음에 어떤 기능을 넣을까요?",
+    options: [
+      { label: "🐱 고양이 감정 번역기", votes: 142 },
+      { label: "🎪 매일 바뀌는 미니게임", votes: 98 },
+      { label: "📊 나의 지식 통계 대시보드", votes: 176 },
+      { label: "🌏 세계 잡학 지도", votes: 124 },
+    ],
+  },
+  {
+    question: "어떤 분위기의 콘텐츠가 더 필요할까요?",
+    options: [
+      { label: "🧠 더 어려운 지식", votes: 88 },
+      { label: "😂 더 웃긴 콘텐츠", votes: 203 },
+      { label: "🎮 더 많은 미니게임", votes: 167 },
+      { label: "🤔 더 깊은 사고 실험", votes: 145 },
+    ],
+  },
+  {
+    question: "개발자에게 선물한다면?",
+    options: [
+      { label: "☕ 커피 기프티콘", votes: 234 },
+      { label: "😴 하루 쉬는 권리", votes: 189 },
+      { label: "⭐ 앱스토어 5점 리뷰", votes: 156 },
+      { label: "🐈 고양이 간식", votes: 201 },
+    ],
+  },
+];
+
+function DevVote() {
+  const [topic] = useState(() => devVoteTopics[Math.floor(Math.random() * devVoteTopics.length)]);
+  const [voted, setVoted] = useState<number | null>(null);
+  const totalVotes = topic.options.reduce((sum, o) => sum + o.votes, 0) + (voted !== null ? 1 : 0);
+
+  return (
+    <FunWrapper emoji="🗳️" label="개발자에게 기능 요청">
+      <p className="text-sm font-semibold text-foreground mb-3">{topic.question}</p>
+      <div className="space-y-2">
+        {topic.options.map((opt, i) => {
+          const v = opt.votes + (voted === i ? 1 : 0);
+          const pct = voted !== null ? Math.round((v / totalVotes) * 100) : 0;
+
+          return (
+            <button
+              key={i}
+              onClick={() => voted === null && setVoted(i)}
+              className={cn(
+                "w-full text-left text-xs px-3 py-2.5 rounded-xl border transition-all relative overflow-hidden",
+                voted !== null
+                  ? voted === i ? "border-primary/50 bg-primary/5" : "border-border/50"
+                  : "border-border text-foreground active:border-primary/50"
+              )}
+            >
+              {voted !== null && (
+                <div
+                  className="absolute inset-y-0 left-0 bg-primary/10 transition-all duration-500"
+                  style={{ width: `${pct}%` }}
+                />
+              )}
+              <div className="relative flex items-center justify-between">
+                <span>{opt.label}</span>
+                {voted !== null && <span className="text-[10px] font-bold text-primary">{pct}%</span>}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+      {voted !== null && (
+        <p className="text-[10px] text-muted-foreground/50 mt-2 text-center animate-fade-in">
+          총 {totalVotes}명 참여 (숫자는 가짜지만 당신의 선택은 진짜입니다)
+        </p>
+      )}
+    </FunWrapper>
+  );
+}
+
 // ====== EXPORT ======
 export function FunCard({ type }: { type: FunCardType }) {
   switch (type) {
@@ -795,6 +1048,10 @@ export function FunCard({ type }: { type: FunCardType }) {
     case "conspiracy": return <ConspiracyTheory />;
     case "pickup": return <NerdyPickupLine />;
     case "debate": return <AbsurdDebate />;
+    case "devtmi": return <DevTMI />;
+    case "devquiz": return <DevQuiz />;
+    case "devfeedback": return <DevFeedback />;
+    case "devvote": return <DevVote />;
     default: return null;
   }
 }
