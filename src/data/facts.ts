@@ -7,6 +7,11 @@ export interface BookRecommendation {
   affiliateUrl?: string; // 쿠팡파트너스 등
 }
 
+export interface WikiKeywordData {
+  word: string;       // display text
+  wikiKey?: string;   // wiki search key (if different from word)
+}
+
 export interface Fact {
   id: number;
   category: Category;
@@ -18,6 +23,7 @@ export interface Fact {
   sourceUrl?: string;
   sourceLabel?: string;
   book?: BookRecommendation;
+  keywords?: WikiKeywordData[];
 }
 
 export const categoryLabels: Record<Category, string> = {
