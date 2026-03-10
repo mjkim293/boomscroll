@@ -207,6 +207,13 @@ export const mysticals: MysticalItem[] = [
   { type: "mystical", id: 15, emoji: "🐉", system: "명리학", title: "12지신: 왜 하필 그 12마리 동물인가?", content: "12지지(子丑寅卯...)에 동물을 대응시킨 것은 한나라 시대(기원전 206~220)부터입니다. 쥐가 첫 번째인 이유에 대해, 쥐가 소의 등에 올라타 먼저 도착했다는 설화가 유명합니다.", insight: "12지신의 동물은 문화마다 다릅니다. 베트남에서는 토끼 대신 고양이, 일본에서는 돼지 대신 멧돼지를 사용합니다." },
 ];
 
+export const games: GameItem[] = [
+  { type: "game", id: 1, emoji: "⚡", gameType: "sequential", title: "순서대로 빠르게 누르기", description: "1→N 순서대로 최대한 빨리 탭!" },
+  { type: "game", id: 2, emoji: "🎯", gameType: "reaction", title: "반응속도 테스트", description: "초록색으로 바뀌면 최대한 빨리 탭!" },
+  { type: "game", id: 3, emoji: "🧠", gameType: "simon", title: "패턴 기억하기", description: "깜빡이는 순서를 기억하고 따라하세요!" },
+  { type: "game", id: 4, emoji: "🌈", gameType: "stroop", title: "스트룹 테스트", description: "글씨의 색깔을 고르세요!" },
+];
+
 export const allMixedContent: MixedContent[] = [
   ...quizzes,
   ...quotes,
@@ -215,4 +222,5 @@ export const allMixedContent: MixedContent[] = [
   ...thoughts,
   ...darkHumors,
   ...mysticals,
+  ...games,
 ];

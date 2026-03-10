@@ -74,7 +74,7 @@ export function SequentialTapGame() {
       }
     } else {
       setPhase("fail");
-      clearInterval(timerRef.current);
+      window.clearInterval(timerRef.current);
     }
   };
 

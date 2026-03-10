@@ -82,7 +82,7 @@ export function StroopGame() {
     const newIdx = currentIdx + 1;
 
     if (newIdx >= roundCount) {
-      clearInterval(timerRef.current);
+      window.clearInterval(timerRef.current);
       if (newScore >= roundCount * 0.8) {
         setPhase("success");
         const newLevel = level + 1;
