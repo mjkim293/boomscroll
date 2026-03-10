@@ -2,6 +2,12 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { cn } from "@/lib/utils";
 import type { FunCardType } from "@/hooks/useFunCards";
 import { getLevelForPoints } from "@/hooks/useDevAffinity";
+import {
+  meals, magic8Answers, pastLives, uselessStats, bgmList,
+  unitConversions, rocks, expressions, superpowers, horoscopes,
+  certificates, ghostResults, colorMeanings, excuseTemplates,
+  excuseReasons, conspiracies, pickupLines, debates
+} from "@/data/fun-card-data";
 
 const MAX_RETRIES = 3;
 
