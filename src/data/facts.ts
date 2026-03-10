@@ -1,5 +1,12 @@
 export type Category = "science" | "history" | "psychology" | "nature" | "tech" | "language";
 
+export interface BookRecommendation {
+  title: string;
+  author: string;
+  description: string;
+  affiliateUrl?: string; // 쿠팡파트너스 등
+}
+
 export interface Fact {
   id: number;
   category: Category;
@@ -10,6 +17,7 @@ export interface Fact {
   deepDive?: string;
   sourceUrl?: string;
   sourceLabel?: string;
+  book?: BookRecommendation;
 }
 
 export const categoryLabels: Record<Category, string> = {
