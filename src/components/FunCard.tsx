@@ -686,11 +686,13 @@ const excuseReasons = [
 
 function ExcuseGenerator() {
   const [excuse, setExcuse] = useState<string | null>(null);
+  const [retries, setRetries] = useState(0);
 
   const generate = () => {
     const template = excuseTemplates[Math.floor(Math.random() * excuseTemplates.length)];
     const reason = excuseReasons[Math.floor(Math.random() * excuseReasons.length)];
     setExcuse(template.replace("{reason}", reason));
+    setRetries(r => r + 1);
   };
 
   return (
@@ -701,7 +703,7 @@ function ExcuseGenerator() {
             <p className="text-sm text-foreground leading-relaxed">"{excuse}"</p>
           </div>
           <p className="text-[10px] text-muted-foreground/50 mt-2 text-center">※ 실제 사용 시 책임지지 않습니다</p>
-          <button onClick={generate} className="mt-2 text-[10px] text-primary/60 active:text-primary block mx-auto">다른 핑계 생성</button>
+          <RetryButton retriesUsed={retries} onRetry={generate} label="다른 핑계 생성" />
         </div>
       ) : (
         <div className="text-center">
