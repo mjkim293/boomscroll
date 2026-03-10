@@ -3,7 +3,35 @@ import { cn } from "@/lib/utils";
 import type { FunCardType } from "@/hooks/useFunCards";
 import { getLevelForPoints } from "@/hooks/useDevAffinity";
 
-// ====== SHARED WRAPPER ======
+const MAX_RETRIES = 3;
+
+const exhaustedMessages = [
+  "재밌지요? 😏 다음에 또 마주치면 그때 또 합시다",
+  "오늘은 여기까지! 우연히 또 만나면 그때 또 놀아요 👋",
+  "3번이면 충분해요. 다음 만남을 기약하며... ✨",
+  "인연이 되면 또 만날 거예요. 스크롤을 계속하세요 🫡",
+  "이 카드도 쉬어야 합니다. 다음에 봐요! 😴",
+];
+
+function getExhaustedMsg() {
+  return exhaustedMessages[Math.floor(Math.random() * exhaustedMessages.length)];
+}
+
+function RetryButton({ retriesUsed, onRetry, label }: { retriesUsed: number; onRetry: () => void; label: string }) {
+  if (retriesUsed >= MAX_RETRIES) {
+    return (
+      <p className="mt-3 text-[10px] text-muted-foreground/70 italic animate-fade-in">
+        {getExhaustedMsg()}
+      </p>
+    );
+  }
+  return (
+    <button onClick={onRetry} className="mt-3 text-[10px] text-primary/60 active:text-primary">
+      {label} ({MAX_RETRIES - retriesUsed}회 남음)
+    </button>
+  );
+}
+
 function FunWrapper({ emoji, label, children }: { emoji: string; label: string; children: React.ReactNode }) {
   return (
     <article className="border-b border-border px-4 py-5 bg-gradient-to-br from-accent/5 to-secondary/10">
@@ -33,11 +61,13 @@ function MealRoulette() {
   const [spinning, setSpinning] = useState(false);
   const [current, setCurrent] = useState(meals[0]);
   const [final, setFinal] = useState<string | null>(null);
+  const [retries, setRetries] = useState(0);
   const intervalRef = useRef<ReturnType<typeof setInterval>>();
 
   const spin = useCallback(() => {
     setFinal(null);
     setSpinning(true);
+    setRetries(r => r + 1);
     let count = 0;
     const maxCount = 20 + Math.floor(Math.random() * 10);
     intervalRef.current = setInterval(() => {
@@ -70,12 +100,17 @@ function MealRoulette() {
             우주가 당신에게 내린 오늘의 메뉴입니다. 거부하면 저주받습니다. 🫡
           </p>
         )}
-        <button onClick={spin} disabled={spinning} className={cn(
-          "text-sm font-medium px-5 py-2 rounded-full border transition-all",
-          spinning ? "border-muted text-muted-foreground" : "border-primary/50 text-primary active:scale-95 active:bg-primary/10"
-        )}>
-          {spinning ? "운명을 계산하는 중..." : final ? "🎰 다시 돌리기" : "🎰 룰렛 돌리기"}
-        </button>
+        {retries === 0 ? (
+          <button onClick={spin} className="text-sm font-medium px-5 py-2 rounded-full border border-primary/50 text-primary active:scale-95 active:bg-primary/10 transition-all">
+            🎰 룰렛 돌리기
+          </button>
+        ) : final && !spinning ? (
+          <RetryButton retriesUsed={retries} onRetry={spin} label="🎰 다시 돌리기" />
+        ) : spinning ? (
+          <button disabled className="text-sm font-medium px-5 py-2 rounded-full border border-muted text-muted-foreground">
+            운명을 계산하는 중...
+          </button>
+        ) : null}
       </div>
     </FunWrapper>
   );
@@ -101,10 +136,12 @@ const magic8Answers = [
 function Magic8Ball() {
   const [answer, setAnswer] = useState<typeof magic8Answers[0] | null>(null);
   const [shaking, setShaking] = useState(false);
+  const [retries, setRetries] = useState(0);
 
   const shake = () => {
     setAnswer(null);
     setShaking(true);
+    setRetries(r => r + 1);
     setTimeout(() => {
       setAnswer(magic8Answers[Math.floor(Math.random() * magic8Answers.length)]);
       setShaking(false);
@@ -115,7 +152,7 @@ function Magic8Ball() {
     <FunWrapper emoji="🎱" label="매직 8볼">
       <p className="text-xs text-muted-foreground mb-3">마음속으로 예/아니오 질문을 떠올리고 탭하세요.</p>
       <div className="text-center">
-        <button onClick={shake} disabled={shaking} className={cn(
+        <button onClick={retries < MAX_RETRIES ? shake : undefined} disabled={shaking || retries >= MAX_RETRIES} className={cn(
           "w-28 h-28 rounded-full bg-foreground text-background mx-auto flex items-center justify-center transition-all",
           shaking && "animate-wiggle"
         )}>
@@ -125,8 +162,8 @@ function Magic8Ball() {
             )}>{answer.text}</span>
             : <span className="text-lg font-bold">8</span>}
         </button>
-        {!shaking && !answer && <p className="text-[10px] text-muted-foreground mt-2">탭해서 흔들기</p>}
-        {answer && <button onClick={shake} className="text-[10px] text-primary/60 mt-2 active:text-primary">다시 흔들기</button>}
+        {!shaking && !answer && retries === 0 && <p className="text-[10px] text-muted-foreground mt-2">탭해서 흔들기</p>}
+        {answer && <RetryButton retriesUsed={retries} onRetry={shake} label="다시 흔들기" />}
       </div>
     </FunWrapper>
   );
@@ -148,7 +185,8 @@ const pastLives = [
 
 function PastLifeAnimal() {
   const [current, setCurrent] = useState<typeof pastLives[0] | null>(null);
-  const reveal = () => setCurrent(pastLives[Math.floor(Math.random() * pastLives.length)]);
+  const [retries, setRetries] = useState(0);
+  const reveal = () => { setCurrent(pastLives[Math.floor(Math.random() * pastLives.length)]); setRetries(r => r + 1); };
 
   return (
     <FunWrapper emoji="🔮" label="당신의 전생">
@@ -162,7 +200,7 @@ function PastLifeAnimal() {
           <h3 className="font-display font-bold text-sm text-foreground mb-2">당신은 전생에...</h3>
           <p className="text-base font-semibold text-primary mb-2">{current.animal}</p>
           <p className="text-xs text-muted-foreground leading-relaxed bg-secondary/50 rounded-lg px-3 py-2.5">{current.desc}</p>
-          <button onClick={reveal} className="mt-3 text-[10px] text-primary/60 active:text-primary">다른 전생 보기 (환생이 여러 번이었을 수 있으므로)</button>
+          <RetryButton retriesUsed={retries} onRetry={reveal} label="다른 전생 보기" />
         </div>
       )}
     </FunWrapper>
@@ -183,7 +221,8 @@ const uselessStats = [
 
 function UselessStats() {
   const [stats, setStats] = useState(() => [0, 1, 2].map(() => uselessStats[Math.floor(Math.random() * uselessStats.length)]()));
-  const reroll = () => setStats([0, 1, 2].map(() => uselessStats[Math.floor(Math.random() * uselessStats.length)]()));
+  const [retries, setRetries] = useState(0);
+  const reroll = () => { setStats([0, 1, 2].map(() => uselessStats[Math.floor(Math.random() * uselessStats.length)]())); setRetries(r => r + 1); };
 
   return (
     <FunWrapper emoji="📊" label="쓸데없는 능력치">
@@ -198,7 +237,7 @@ function UselessStats() {
           </div>
         ))}
       </div>
-      <button onClick={reroll} className="mt-3 text-[10px] text-primary/60 active:text-primary">🎲 능력치 다시 굴리기</button>
+      <RetryButton retriesUsed={retries} onRetry={reroll} label="🎲 능력치 다시 굴리기" />
     </FunWrapper>
   );
 }
@@ -218,10 +257,12 @@ const bgmList = [
 function BrainBGM() {
   const [result, setResult] = useState<typeof bgmList[0] | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
+  const [retries, setRetries] = useState(0);
 
   const analyze = () => {
     setResult(null);
     setAnalyzing(true);
+    setRetries(r => r + 1);
     setTimeout(() => {
       setResult(bgmList[Math.floor(Math.random() * bgmList.length)]);
       setAnalyzing(false);
@@ -248,7 +289,7 @@ function BrainBGM() {
               <span className="text-[10px] text-primary/70 font-medium">{result.genre}</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed italic">"{result.reason}"</p>
-            <button onClick={analyze} className="mt-3 text-[10px] text-primary/60 active:text-primary">다시 분석하기</button>
+            <RetryButton retriesUsed={retries} onRetry={analyze} label="다시 분석하기" />
           </div>
         ) : (
           <>
@@ -424,6 +465,8 @@ const expressions = [
 
 function ExpressionJudge() {
   const [expr, setExpr] = useState(() => expressions[Math.floor(Math.random() * expressions.length)]);
+  const [retries, setRetries] = useState(0);
+  const rescan = () => { setExpr(expressions[Math.floor(Math.random() * expressions.length)]); setRetries(r => r + 1); };
 
   return (
     <FunWrapper emoji="🎭" label="표정 판정기">
@@ -432,7 +475,7 @@ function ExpressionJudge() {
         <div className="text-5xl mb-2">{expr.face}</div>
         <p className="text-sm font-semibold text-foreground mb-1">{expr.desc}</p>
         <p className="text-xs text-primary/70 italic">💊 처방: {expr.advice}</p>
-        <button onClick={() => setExpr(expressions[Math.floor(Math.random() * expressions.length)])} className="mt-3 text-[10px] text-primary/60 active:text-primary">다시 스캔 (표정 바꿔보세요)</button>
+        <RetryButton retriesUsed={retries} onRetry={rescan} label="다시 스캔" />
       </div>
     </FunWrapper>
   );
@@ -452,6 +495,8 @@ const superpowers = [
 
 function RandomSuperpower() {
   const [power, setPower] = useState(() => superpowers[Math.floor(Math.random() * superpowers.length)]);
+  const [retries, setRetries] = useState(0);
+  const reroll = () => { setPower(superpowers[Math.floor(Math.random() * superpowers.length)]); setRetries(r => r + 1); };
 
   return (
     <FunWrapper emoji="⚡" label="오늘 부여받은 초능력">
@@ -460,7 +505,7 @@ function RandomSuperpower() {
         <p className="text-[10px] text-primary/70 font-medium">{power.rating}</p>
         <p className="text-xs text-muted-foreground mt-2 leading-relaxed">{power.usage}</p>
       </div>
-      <button onClick={() => setPower(superpowers[Math.floor(Math.random() * superpowers.length)])} className="mt-3 text-[10px] text-primary/60 active:text-primary">🔄 다른 초능력 뽑기</button>
+      <RetryButton retriesUsed={retries} onRetry={reroll} label="🔄 다른 초능력 뽑기" />
     </FunWrapper>
   );
 }
@@ -522,6 +567,7 @@ function UselessCertificate() {
 function GhostDetector() {
   const [scanning, setScanning] = useState(false);
   const [result, setResult] = useState<string | null>(null);
+  const [retries, setRetries] = useState(0);
   const results = [
     "👻 유령 0마리 감지. 안전합니다. (아마도)",
     "👻 유령 1마리 감지... 농담입니다. 0마리입니다.",
@@ -534,6 +580,7 @@ function GhostDetector() {
   const scan = () => {
     setResult(null);
     setScanning(true);
+    setRetries(r => r + 1);
     setTimeout(() => {
       setResult(results[Math.floor(Math.random() * results.length)]);
       setScanning(false);
@@ -554,7 +601,7 @@ function GhostDetector() {
         ) : result ? (
           <div className="animate-fade-in">
             <p className="text-sm text-foreground leading-relaxed">{result}</p>
-            <button onClick={scan} className="mt-3 text-[10px] text-primary/60 active:text-primary">다시 스캔</button>
+            <RetryButton retriesUsed={retries} onRetry={scan} label="다시 스캔" />
           </div>
         ) : (
           <>
@@ -594,10 +641,12 @@ function TodaysColor() {
 // ====== 16. ICE MELTING ======
 function IceMelting() {
   const [taps, setTaps] = useState(0);
+  const [retries, setRetries] = useState(0);
   const maxTaps = 20;
   const progress = Math.min(taps / maxTaps, 1);
   const iceEmojis = ["🧊", "🧊", "🧊", "💧", "💧", "💦"];
   const currentEmoji = iceEmojis[Math.min(Math.floor(progress * iceEmojis.length), iceEmojis.length - 1)];
+  const reset = () => { setTaps(0); setRetries(r => r + 1); };
 
   return (
     <FunWrapper emoji="🧊" label="얼음 녹이기">
@@ -617,7 +666,7 @@ function IceMelting() {
             <div className="text-5xl mb-2">💧</div>
             <p className="text-sm font-bold text-foreground mb-1">녹았습니다!</p>
             <p className="text-xs text-muted-foreground">축하합니다. 물이 되었습니다. 이제 어쩌죠?</p>
-            <button onClick={() => setTaps(0)} className="mt-3 text-[10px] text-primary/60 active:text-primary">다시 얼리기 (왜?)</button>
+            <RetryButton retriesUsed={retries} onRetry={reset} label="다시 얼리기 (왜?)" />
           </div>
         )}
       </div>
@@ -639,11 +688,13 @@ const excuseReasons = [
 
 function ExcuseGenerator() {
   const [excuse, setExcuse] = useState<string | null>(null);
+  const [retries, setRetries] = useState(0);
 
   const generate = () => {
     const template = excuseTemplates[Math.floor(Math.random() * excuseTemplates.length)];
     const reason = excuseReasons[Math.floor(Math.random() * excuseReasons.length)];
     setExcuse(template.replace("{reason}", reason));
+    setRetries(r => r + 1);
   };
 
   return (
@@ -654,7 +705,7 @@ function ExcuseGenerator() {
             <p className="text-sm text-foreground leading-relaxed">"{excuse}"</p>
           </div>
           <p className="text-[10px] text-muted-foreground/50 mt-2 text-center">※ 실제 사용 시 책임지지 않습니다</p>
-          <button onClick={generate} className="mt-2 text-[10px] text-primary/60 active:text-primary block mx-auto">다른 핑계 생성</button>
+          <RetryButton retriesUsed={retries} onRetry={generate} label="다른 핑계 생성" />
         </div>
       ) : (
         <div className="text-center">
@@ -707,6 +758,8 @@ const pickupLines = [
 
 function NerdyPickupLine() {
   const [line, setLine] = useState(() => pickupLines[Math.floor(Math.random() * pickupLines.length)]);
+  const [retries, setRetries] = useState(0);
+  const next = () => { setLine(pickupLines[Math.floor(Math.random() * pickupLines.length)]); setRetries(r => r + 1); };
 
   return (
     <FunWrapper emoji="💘" label="너드 작업 멘트">
@@ -715,7 +768,7 @@ function NerdyPickupLine() {
         <span className="text-[10px] text-primary/70 font-medium">— {line.field} 전공</span>
       </div>
       <p className="text-[10px] text-muted-foreground/50 mt-2 text-center">※ 실제 사용 시 성공률: 3% (너드끼리는 97%)</p>
-      <button onClick={() => setLine(pickupLines[Math.floor(Math.random() * pickupLines.length)])} className="mt-2 text-[10px] text-primary/60 active:text-primary block mx-auto">다른 멘트 보기</button>
+      <RetryButton retriesUsed={retries} onRetry={next} label="다른 멘트 보기" />
     </FunWrapper>
   );
 }
