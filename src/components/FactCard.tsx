@@ -3,6 +3,7 @@ import { Heart, Share2, Bookmark, ChevronDown, ExternalLink, BookOpen } from "lu
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { InAppBrowser } from "@/components/InAppBrowser";
+import { WikiKeyword } from "@/components/WikiKeyword";
 
 const categoryColorMap: Record<string, string> = {
   science: "bg-category-science/15 text-category-science border-category-science/30",
@@ -45,6 +46,17 @@ export function FactCard({ fact }: { fact: Fact }) {
             <p className="text-sm text-muted-foreground leading-relaxed">
               {fact.content}
             </p>
+
+            {/* 키워드 위키 링크 */}
+            {fact.keywords && fact.keywords.length > 0 && (
+              <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2">
+                {fact.keywords.map((kw, i) => (
+                  <span key={i} className="text-xs">
+                    🔗 <WikiKeyword keyword={kw.wikiKey || kw.word} label={kw.word} />
+                  </span>
+                ))}
+              </div>
+            )}
 
             {/* Deep Dive 펼침 영역 */}
             {fact.deepDive && (
