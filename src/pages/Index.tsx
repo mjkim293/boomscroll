@@ -149,10 +149,13 @@ const Index = () => {
         trashCount={trash.length}
       />
       <main className="w-full">
-        {feed.map((item) => (
-          <SwipeableCard key={item.uid} onSwipeLeft={() => handleSwipeLeft(item)}>
-            {renderFeedItemContent(item)}
-          </SwipeableCard>
+        {feed.map((item, index) => (
+          <div key={item.uid}>
+            <SwipeableCard onSwipeLeft={() => handleSwipeLeft(item)}>
+              {renderFeedItemContent(item)}
+            </SwipeableCard>
+            {(index + 1) % 10 === 0 && <SupportCard />}
+          </div>
         ))}
         <div ref={loaderRef} className="py-8 text-center text-sm text-muted-foreground">
           {loading ? (
