@@ -49,9 +49,9 @@ export function ReviewQuizCard({ quiz, onCorrect, onWrong, honorificTitle }: Rev
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-2">
             <span className="text-xs font-medium px-2 py-0.5 rounded-full border border-primary/30 bg-primary/10 text-primary">
-              🧠 복습 퀴즈
+              🧠 잠깐, 이거 기억나?
             </span>
-            <span className="text-[10px] text-muted-foreground">아까 본 내용이에요</span>
+            <span className="text-[10px] text-muted-foreground">아까 스쳐간 그 내용</span>
           </div>
 
           <h3 className="font-display font-semibold text-sm text-foreground mb-3 leading-snug">
