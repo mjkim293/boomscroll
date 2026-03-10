@@ -756,6 +756,8 @@ const pickupLines = [
 
 function NerdyPickupLine() {
   const [line, setLine] = useState(() => pickupLines[Math.floor(Math.random() * pickupLines.length)]);
+  const [retries, setRetries] = useState(0);
+  const next = () => { setLine(pickupLines[Math.floor(Math.random() * pickupLines.length)]); setRetries(r => r + 1); };
 
   return (
     <FunWrapper emoji="💘" label="너드 작업 멘트">
@@ -764,7 +766,7 @@ function NerdyPickupLine() {
         <span className="text-[10px] text-primary/70 font-medium">— {line.field} 전공</span>
       </div>
       <p className="text-[10px] text-muted-foreground/50 mt-2 text-center">※ 실제 사용 시 성공률: 3% (너드끼리는 97%)</p>
-      <button onClick={() => setLine(pickupLines[Math.floor(Math.random() * pickupLines.length)])} className="mt-2 text-[10px] text-primary/60 active:text-primary block mx-auto">다른 멘트 보기</button>
+      <RetryButton retriesUsed={retries} onRetry={next} label="다른 멘트 보기" />
     </FunWrapper>
   );
 }
