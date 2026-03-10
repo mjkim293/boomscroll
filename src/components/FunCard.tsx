@@ -136,10 +136,12 @@ const magic8Answers = [
 function Magic8Ball() {
   const [answer, setAnswer] = useState<typeof magic8Answers[0] | null>(null);
   const [shaking, setShaking] = useState(false);
+  const [retries, setRetries] = useState(0);
 
   const shake = () => {
     setAnswer(null);
     setShaking(true);
+    setRetries(r => r + 1);
     setTimeout(() => {
       setAnswer(magic8Answers[Math.floor(Math.random() * magic8Answers.length)]);
       setShaking(false);
@@ -150,7 +152,7 @@ function Magic8Ball() {
     <FunWrapper emoji="🎱" label="매직 8볼">
       <p className="text-xs text-muted-foreground mb-3">마음속으로 예/아니오 질문을 떠올리고 탭하세요.</p>
       <div className="text-center">
-        <button onClick={shake} disabled={shaking} className={cn(
+        <button onClick={retries < MAX_RETRIES ? shake : undefined} disabled={shaking || retries >= MAX_RETRIES} className={cn(
           "w-28 h-28 rounded-full bg-foreground text-background mx-auto flex items-center justify-center transition-all",
           shaking && "animate-wiggle"
         )}>
@@ -160,8 +162,8 @@ function Magic8Ball() {
             )}>{answer.text}</span>
             : <span className="text-lg font-bold">8</span>}
         </button>
-        {!shaking && !answer && <p className="text-[10px] text-muted-foreground mt-2">탭해서 흔들기</p>}
-        {answer && <button onClick={shake} className="text-[10px] text-primary/60 mt-2 active:text-primary">다시 흔들기</button>}
+        {!shaking && !answer && retries === 0 && <p className="text-[10px] text-muted-foreground mt-2">탭해서 흔들기</p>}
+        {answer && <RetryButton retriesUsed={retries} onRetry={shake} label="다시 흔들기" />}
       </div>
     </FunWrapper>
   );
