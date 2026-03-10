@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { WikiProvider } from "@/contexts/WikiContext";
 import { useTrash } from "@/hooks/useTrash";
 import Index from "./pages/Index.tsx";
 import TrashPage from "./pages/Trash.tsx";
@@ -34,11 +35,13 @@ function AppRoutes() {
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <AppRoutes />
-      </BrowserRouter>
+      <WikiProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <AppRoutes />
+        </BrowserRouter>
+      </WikiProvider>
     </TooltipProvider>
   </QueryClientProvider>
 );
