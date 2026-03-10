@@ -120,7 +120,7 @@ const Index = () => {
   const review = useReviewSystem();
   const funCards = useFunCards();
   const cardsSinceLastReview = useRef(0);
-  const funCardInserted = useRef(false);
+  const cardsSinceLastFun = useRef(0);
 
   // Track seen facts
   const observedCards = useRef<Set<string>>(new Set());
