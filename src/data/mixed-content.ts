@@ -1,4 +1,6 @@
-export type ContentType = "fact" | "quiz" | "quote" | "realorfake" | "vocab" | "thought" | "darkhumor" | "mystical" | "game";
+import { MinorKnowledgeItem, DeductionItem, allMinorContent, deductions } from "./minor-knowledge";
+export type { MinorKnowledgeItem, DeductionItem };
+export type ContentType = "fact" | "quiz" | "quote" | "realorfake" | "vocab" | "thought" | "darkhumor" | "mystical" | "game" | "minor" | "deduction";
 
 export interface GameItem {
   type: "game";
