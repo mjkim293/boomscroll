@@ -419,16 +419,7 @@ function ExpressionJudge() {
 }
 
 // ====== 11. RANDOM SUPERPOWER ======
-const superpowers = [
-  { power: "3초 후의 미래만 볼 수 있는 예지력", rating: "실용성: ★★☆☆☆", usage: "엘리베이터 문 닫힘을 0.5초 빨리 피할 수 있습니다." },
-  { power: "Wi-Fi 신호를 체감할 수 있는 능력", rating: "실용성: ★★★☆☆", usage: "카페에서 자리를 고를 때 유용합니다." },
-  { power: "개미의 말을 이해할 수 있는 능력", rating: "실용성: ★☆☆☆☆", usage: "대부분 '일해라'와 '여왕님 만세'만 합니다." },
-  { power: "방 안의 가장 따뜻한 자리를 본능적으로 아는 능력", rating: "실용성: ★★★★☆", usage: "겨울에 무적입니다." },
-  { power: "잠들기 직전 번뜩이는 아이디어를 기억할 수 있는 능력", rating: "실용성: ★★★★★", usage: "인류 역사가 바뀔 수 있습니다." },
-  { power: "USB를 한 번에 꽂을 수 있는 능력", rating: "실용성: ★★★★★", usage: "사실상 신입니다." },
-  { power: "모든 음식의 칼로리를 직감하는 능력", rating: "실용성: ★★☆☆☆", usage: "행복이 줄어드는 부작용이 있습니다." },
-  { power: "택배가 정확히 언제 오는지 아는 능력", rating: "실용성: ★★★★☆", usage: "불안감 해소에 탁월합니다." },
-];
+// superpowers imported from data file
 
 function RandomSuperpower() {
   const [power, setPower] = useState(() => superpowers[Math.floor(Math.random() * superpowers.length)]);
