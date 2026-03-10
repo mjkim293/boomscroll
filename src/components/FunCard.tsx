@@ -117,21 +117,7 @@ function MealRoulette() {
 }
 
 // ====== 2. MAGIC 8-BALL ======
-const magic8Answers = [
-  { text: "확실히 그렇다", vibe: "positive" as const },
-  { text: "당연하지", vibe: "positive" as const },
-  { text: "의심의 여지 없이", vibe: "positive" as const },
-  { text: "전망이 좋다", vibe: "positive" as const },
-  { text: "아마도", vibe: "neutral" as const },
-  { text: "나중에 다시 물어봐", vibe: "neutral" as const },
-  { text: "지금은 말할 수 없다", vibe: "neutral" as const },
-  { text: "집중해서 다시 물어봐", vibe: "neutral" as const },
-  { text: "그건 좀...", vibe: "negative" as const },
-  { text: "별로인데", vibe: "negative" as const },
-  { text: "절대 아니다", vibe: "negative" as const },
-  { text: "포기해", vibe: "negative" as const },
-  { text: "차라리 낮잠을 자라", vibe: "negative" as const },
-];
+// magic8Answers imported from data file
 
 function Magic8Ball() {
   const [answer, setAnswer] = useState<typeof magic8Answers[0] | null>(null);
