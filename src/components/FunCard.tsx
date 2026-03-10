@@ -304,13 +304,7 @@ function MeaninglessTimer() {
 }
 
 // ====== 7. USELESS UNIT CONVERTER ======
-const unitConversions = [
-  (h: number) => ({ input: `키 ${h}cm`, result: `바나나 ${(h / 17.78).toFixed(1)}개`, note: "평균 바나나 길이 17.78cm 기준" }),
-  (h: number) => ({ input: `키 ${h}cm`, result: `레고 미니피규어 ${(h / 4).toFixed(0)}개`, note: "미니피규어 높이 4cm" }),
-  (h: number) => ({ input: `나이 ${Math.floor(h / 6)}세`, result: `개 나이 ${Math.floor(h / 6 * 7)}세`, note: "인간:개 = 1:7 (대략적)" }),
-  (h: number) => ({ input: `체중 ${Math.floor(h * 0.4)}kg`, result: `황제펭귄 ${(h * 0.4 / 30).toFixed(1)}마리`, note: "성체 황제펭귄 약 30kg" }),
-  (h: number) => ({ input: `스마트폰 사용 ${Math.floor(h / 20)}시간/일`, result: `1년에 소설 ${Math.floor(h / 20 * 365 / 8)}권 분량`, note: "소설 1권 ≈ 8시간 읽기" }),
-];
+// unitConversions imported from data file
 
 function UselessUnitConverter() {
   const [value] = useState(() => Math.floor(Math.random() * 30) + 155);
