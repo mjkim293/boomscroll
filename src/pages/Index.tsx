@@ -10,6 +10,8 @@ import { DarkHumorCard } from "@/components/DarkHumorCard";
 import { MysticalCard } from "@/components/MysticalCard";
 import { MinorKnowledgeCard } from "@/components/MinorKnowledgeCard";
 import { DeductionCard } from "@/components/DeductionCard";
+import { PaintingQuizCard } from "@/components/PaintingQuizCard";
+import { NovelQuizCard } from "@/components/NovelQuizCard";
 import { SequentialTapGame } from "@/components/SequentialTapGame";
 import { ReactionSpeedGame } from "@/components/ReactionSpeedGame";
 import { SimonGame } from "@/components/SimonGame";
@@ -86,6 +88,8 @@ function renderFeedItemContent(item: FeedItem) {
       return null;
     case "minor": return <MinorKnowledgeCard item={mixed} />;
     case "deduction": return <DeductionCard item={mixed} />;
+    case "painting": return <PaintingQuizCard item={mixed} />;
+    case "novel": return <NovelQuizCard item={mixed} />;
     default: return null;
   }
 }

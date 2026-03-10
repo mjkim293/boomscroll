@@ -1,6 +1,7 @@
 import { MinorKnowledgeItem, DeductionItem, allMinorContent, deductions } from "./minor-knowledge";
-export type { MinorKnowledgeItem, DeductionItem };
-export type ContentType = "fact" | "quiz" | "quote" | "realorfake" | "vocab" | "thought" | "darkhumor" | "mystical" | "game" | "minor" | "deduction";
+import { PaintingQuizItem, NovelQuizItem, paintingQuizzes, novelQuizzes } from "./art-literature";
+export type { MinorKnowledgeItem, DeductionItem, PaintingQuizItem, NovelQuizItem };
+export type ContentType = "fact" | "quiz" | "quote" | "realorfake" | "vocab" | "thought" | "darkhumor" | "mystical" | "game" | "minor" | "deduction" | "painting" | "novel";
 
 export interface GameItem {
   type: "game";
@@ -78,7 +79,7 @@ export interface MysticalItem {
   insight: string;
 }
 
-export type MixedContent = QuizItem | QuoteItem | RealOrFakeItem | VocabItem | ThoughtItem | DarkHumorItem | MysticalItem | GameItem | MinorKnowledgeItem | DeductionItem;
+export type MixedContent = QuizItem | QuoteItem | RealOrFakeItem | VocabItem | ThoughtItem | DarkHumorItem | MysticalItem | GameItem | MinorKnowledgeItem | DeductionItem | PaintingQuizItem | NovelQuizItem;
 
 export const quizzes: QuizItem[] = [
   { type: "quiz", id: 1, emoji: "🧪", question: "인간의 뼈는 콘크리트보다 강할까?", options: ["그렇다", "아니다", "비슷하다", "비교 불가"], answerIndex: 0, explanation: "인간의 뼈는 같은 무게의 콘크리트보다 약 4배 강합니다. 뼈는 압축 강도와 인장 강도를 모두 갖추고 있어 강철에 비견됩니다." },
@@ -227,4 +228,6 @@ export const allMixedContent: MixedContent[] = [
   ...games,
   ...allMinorContent,
   ...deductions,
+  ...paintingQuizzes,
+  ...novelQuizzes,
 ];
