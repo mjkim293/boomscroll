@@ -53,12 +53,19 @@ export interface VocabItem {
   origin?: string;
 }
 
+export interface DebatePoint {
+  side: "pro" | "con";
+  argument: string;
+  evidence: string;
+}
+
 export interface ThoughtItem {
   type: "thought";
   id: number;
   emoji: string;
   question: string;
   context: string;
+  debate?: DebatePoint[];
 }
 
 export interface DarkHumorItem {
