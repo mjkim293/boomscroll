@@ -47,16 +47,16 @@ export function SequentialTapGame() {
 
   useEffect(() => {
     if (phase !== "playing") return;
-    const id = setInterval(() => {
+    const id = window.setInterval(() => {
       const remaining = timeLimit - (Date.now() - startTime);
       setTimeLeft(Math.max(0, remaining));
       if (remaining <= 0) {
         setPhase("fail");
-        clearInterval(id);
+        window.clearInterval(id);
       }
     }, 50);
     timerRef.current = id;
-    return () => clearInterval(id);
+    return () => window.clearInterval(id);
   }, [phase, startTime, timeLimit]);
 
   const handleTap = (index: number) => {
