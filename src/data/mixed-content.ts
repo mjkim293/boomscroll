@@ -1,6 +1,7 @@
 import { MinorKnowledgeItem, DeductionItem, allMinorContent, deductions } from "./minor-knowledge";
-export type { MinorKnowledgeItem, DeductionItem };
-export type ContentType = "fact" | "quiz" | "quote" | "realorfake" | "vocab" | "thought" | "darkhumor" | "mystical" | "game" | "minor" | "deduction";
+import { PaintingQuizItem, NovelQuizItem, paintingQuizzes, novelQuizzes } from "./art-literature";
+export type { MinorKnowledgeItem, DeductionItem, PaintingQuizItem, NovelQuizItem };
+export type ContentType = "fact" | "quiz" | "quote" | "realorfake" | "vocab" | "thought" | "darkhumor" | "mystical" | "game" | "minor" | "deduction" | "painting" | "novel";
 
 export interface GameItem {
   type: "game";
