@@ -1,7 +1,17 @@
-import { useState, useMemo, useCallback, useRef, useEffect } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 import { FeedHeader } from "@/components/FeedHeader";
 import { FactCard } from "@/components/FactCard";
+import { QuizCard } from "@/components/QuizCard";
+import { QuoteCard } from "@/components/QuoteCard";
+import { RealOrFakeCard } from "@/components/RealOrFakeCard";
+import { VocabCard } from "@/components/VocabCard";
+import { ThoughtCard } from "@/components/ThoughtCard";
 import { facts, Category, Fact } from "@/data/facts";
+import { allMixedContent, MixedContent } from "@/data/mixed-content";
+
+type FeedItem =
+  | { kind: "fact"; data: Fact; uid: string }
+  | { kind: "mixed"; data: MixedContent; uid: string };
 
 function shuffleArray<T>(arr: T[]): T[] {
   const shuffled = [...arr];
@@ -12,30 +22,83 @@ function shuffleArray<T>(arr: T[]): T[] {
   return shuffled;
 }
 
-const BATCH_SIZE = 8;
+const BATCH_SIZE = 10;
+
+/** Generate a batch: ~60% facts, ~40% mixed content, interleaved */
+function generateBatch(
+  sourceFacts: Fact[],
+  mixedPool: MixedContent[],
+  batchIndex: number,
+  categoryFilter: Category | "all"
+): FeedItem[] {
+  const factCount = 6;
+  const mixedCount = 4;
+
+  const shuffledFacts = shuffleArray(sourceFacts).slice(0, factCount);
+  const shuffledMixed = shuffleArray(
+    categoryFilter === "all" ? mixedPool : mixedPool
+  ).slice(0, mixedCount);
+
+  const items: FeedItem[] = [];
+
+  // Interleave: 2 facts, 1 mixed, repeat
+  let fi = 0, mi = 0;
+  while (fi < shuffledFacts.length || mi < shuffledMixed.length) {
+    if (fi < shuffledFacts.length) {
+      items.push({ kind: "fact", data: shuffledFacts[fi], uid: `f-${shuffledFacts[fi].id}-${batchIndex}-${fi}` });
+      fi++;
+    }
+    if (fi < shuffledFacts.length) {
+      items.push({ kind: "fact", data: shuffledFacts[fi], uid: `f-${shuffledFacts[fi].id}-${batchIndex}-${fi}` });
+      fi++;
+    }
+    if (mi < shuffledMixed.length) {
+      items.push({ kind: "mixed", data: shuffledMixed[mi], uid: `m-${shuffledMixed[mi].type}-${shuffledMixed[mi].id}-${batchIndex}-${mi}` });
+      mi++;
+    }
+  }
+
+  return items;
+}
+
+function renderFeedItem(item: FeedItem) {
+  if (item.kind === "fact") {
+    return <FactCard key={item.uid} fact={item.data} />;
+  }
+
+  const mixed = item.data;
+  switch (mixed.type) {
+    case "quiz":
+      return <QuizCard key={item.uid} item={mixed} />;
+    case "quote":
+      return <QuoteCard key={item.uid} item={mixed} />;
+    case "realorfake":
+      return <RealOrFakeCard key={item.uid} item={mixed} />;
+    case "vocab":
+      return <VocabCard key={item.uid} item={mixed} />;
+    case "thought":
+      return <ThoughtCard key={item.uid} item={mixed} />;
+    default:
+      return null;
+  }
+}
 
 const Index = () => {
   const [activeCategory, setActiveCategory] = useState<Category | "all">("all");
-  const [displayedFacts, setDisplayedFacts] = useState<(Fact & { uid: string })[]>(() =>
-    generateBatch(facts, BATCH_SIZE, 0)
+  const [feed, setFeed] = useState<FeedItem[]>(() =>
+    generateBatch(facts, allMixedContent, 0, "all")
   );
   const [loading, setLoading] = useState(false);
   const loaderRef = useRef<HTMLDivElement>(null);
   const batchCounter = useRef(1);
 
-  const filteredFacts = useMemo(() => {
-    if (activeCategory === "all") return displayedFacts;
-    return displayedFacts.filter((f) => f.category === activeCategory);
-  }, [activeCategory, displayedFacts]);
-
   const loadMore = useCallback(() => {
     setLoading(true);
-    // Small delay for natural feel
     setTimeout(() => {
       const sourceFacts = activeCategory === "all" ? facts : facts.filter(f => f.category === activeCategory);
-      const newBatch = generateBatch(sourceFacts, BATCH_SIZE, batchCounter.current);
+      const newBatch = generateBatch(sourceFacts, allMixedContent, batchCounter.current, activeCategory);
       batchCounter.current += 1;
-      setDisplayedFacts((prev) => [...prev, ...newBatch]);
+      setFeed((prev) => [...prev, ...newBatch]);
       setLoading(false);
     }, 300);
   }, [activeCategory]);
@@ -44,7 +107,7 @@ const Index = () => {
   useEffect(() => {
     const sourceFacts = activeCategory === "all" ? facts : facts.filter(f => f.category === activeCategory);
     batchCounter.current = 1;
-    setDisplayedFacts(generateBatch(sourceFacts, BATCH_SIZE, 0));
+    setFeed(generateBatch(sourceFacts, allMixedContent, 0, activeCategory));
   }, [activeCategory]);
 
   // Intersection Observer for infinite scroll
@@ -58,10 +121,7 @@ const Index = () => {
       { threshold: 0.1 }
     );
 
-    if (loaderRef.current) {
-      observer.observe(loaderRef.current);
-    }
-
+    if (loaderRef.current) observer.observe(loaderRef.current);
     return () => observer.disconnect();
   }, [loadMore, loading]);
 
@@ -69,27 +129,17 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <FeedHeader activeCategory={activeCategory} onCategoryChange={setActiveCategory} />
       <main className="max-w-xl mx-auto">
-        {filteredFacts.map((fact) => (
-          <FactCard key={fact.uid} fact={fact} />
-        ))}
+        {feed.map((item) => renderFeedItem(item))}
         <div ref={loaderRef} className="py-8 text-center text-sm text-muted-foreground">
           {loading ? (
-            <span className="animate-pulse">새로운 상식을 불러오는 중... 🧠</span>
+            <span className="animate-pulse">새로운 콘텐츠를 불러오는 중... 🧠</span>
           ) : (
-            <span>스크롤하면 더 많은 상식이 나타납니다 ✨</span>
+            <span>스크롤하면 더 나와요 ✨</span>
           )}
         </div>
       </main>
     </div>
   );
 };
-
-function generateBatch(source: Fact[], size: number, batchIndex: number): (Fact & { uid: string })[] {
-  const shuffled = shuffleArray(source);
-  return shuffled.slice(0, size).map((fact, i) => ({
-    ...fact,
-    uid: `${fact.id}-${batchIndex}-${i}`,
-  }));
-}
 
 export default Index;
