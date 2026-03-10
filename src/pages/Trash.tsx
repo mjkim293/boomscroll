@@ -25,6 +25,8 @@ function getItemPreview(entry: TrashEntry): { emoji: string; title: string; subt
     case "darkhumor": return { emoji: mixed.emoji, title: mixed.setup, subtitle: "블랙유머" };
     case "mystical": return { emoji: mixed.emoji, title: mixed.title, subtitle: mixed.system };
     case "game": return { emoji: mixed.emoji, title: mixed.title, subtitle: "감각 게임" };
+    case "minor": return { emoji: mixed.emoji, title: mixed.title, subtitle: mixed.field };
+    case "deduction": return { emoji: mixed.emoji, title: mixed.scenario.slice(0, 40) + "...", subtitle: "추리 퀴즈" };
     default: return { emoji: "📄", title: "콘텐츠", subtitle: "" };
   }
 }
