@@ -18,7 +18,7 @@ export function FactCard({ fact }: { fact: Fact }) {
   const [likeCount, setLikeCount] = useState(Math.floor(Math.random() * 200) + 10);
 
   return (
-    <article className="border-b border-border px-4 py-5 sm:px-6 transition-colors hover:bg-secondary/30">
+    <article className="border-b border-border px-4 py-5 transition-colors active:bg-secondary/30">
       <div className="flex gap-3">
         <div className="text-3xl pt-1 select-none">{fact.emoji}</div>
         <div className="flex-1 min-w-0">

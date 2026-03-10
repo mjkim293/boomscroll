@@ -7,7 +7,7 @@ export function VocabCard({ item }: { item: VocabItem }) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <article className="border-b border-border px-4 py-5 sm:px-6">
+    <article className="border-b border-border px-4 py-5">
       <div className="flex gap-3">
         <div className="text-3xl pt-1 select-none">📖</div>
         <div className="flex-1 min-w-0">

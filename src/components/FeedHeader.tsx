@@ -1,4 +1,5 @@
-import { Brain } from "lucide-react";
+import { Brain, Trash2 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { Category, categoryLabels, categoryEmojis } from "@/data/facts";
 import { cn } from "@/lib/utils";
 
@@ -14,30 +15,46 @@ const categoryColorMap: Record<string, string> = {
 interface FeedHeaderProps {
   activeCategory: Category | "all";
   onCategoryChange: (cat: Category | "all") => void;
+  trashCount?: number;
 }
 
 const categories: (Category | "all")[] = ["all", "science", "history", "psychology", "nature", "tech", "language"];
 
-export function FeedHeader({ activeCategory, onCategoryChange }: FeedHeaderProps) {
+export function FeedHeader({ activeCategory, onCategoryChange, trashCount = 0 }: FeedHeaderProps) {
+  const navigate = useNavigate();
+
   return (
     <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border">
-      <div className="max-w-xl mx-auto px-4 py-3 flex items-center gap-3">
-        <Brain className="w-7 h-7 text-primary shrink-0" />
-        <h1 className="font-display font-bold text-xl text-foreground">BrainFeed</h1>
-        <span className="text-xs text-muted-foreground ml-auto">건강한 둠스크롤링</span>
+      <div className="px-4 py-3 flex items-center gap-3">
+        <Brain className="w-6 h-6 text-primary shrink-0" />
+        <h1 className="font-display font-bold text-lg text-foreground">BrainFeed</h1>
+        <div className="ml-auto flex items-center gap-2">
+          <span className="text-[10px] text-muted-foreground hidden">건강한 둠스크롤링</span>
+          <button
+            onClick={() => navigate("/trash")}
+            className="relative p-2 -mr-2 text-muted-foreground active:text-foreground transition-colors"
+          >
+            <Trash2 className="w-5 h-5" />
+            {trashCount > 0 && (
+              <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-destructive text-[9px] font-bold text-destructive-foreground flex items-center justify-center">
+                {trashCount > 99 ? "99" : trashCount}
+              </span>
+            )}
+          </button>
+        </div>
       </div>
-      <div className="max-w-xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto scrollbar-none">
+      <div className="px-3 pb-2.5 flex gap-1.5 overflow-x-auto scrollbar-none">
         {categories.map((cat) => (
           <button
             key={cat}
             onClick={() => onCategoryChange(cat)}
             className={cn(
-              "shrink-0 text-xs font-medium px-3 py-1.5 rounded-full border transition-all",
+              "shrink-0 text-xs font-medium px-3 py-1.5 rounded-full border transition-all active:scale-95",
               activeCategory === cat
                 ? cat === "all"
                   ? "bg-primary text-primary-foreground border-primary"
                   : categoryColorMap[cat]
-                : "border-border text-muted-foreground hover:text-foreground hover:border-foreground/30"
+                : "border-border text-muted-foreground active:text-foreground"
             )}
           >
             {cat === "all" ? "✨ 전체" : `${categoryEmojis[cat]} ${categoryLabels[cat]}`}
