@@ -28,6 +28,7 @@ import { allMixedContent, MixedContent } from "@/data/mixed-content";
 import { useTrash } from "@/hooks/useTrash";
 import { useReviewSystem, ReviewQuiz } from "@/hooks/useReviewSystem";
 import { useFunCards, FunCardType } from "@/hooks/useFunCards";
+import { useDevAffinity } from "@/hooks/useDevAffinity";
 
 type FeedItem =
   | { kind: "fact"; data: Fact; uid: string }
@@ -119,6 +120,7 @@ const Index = () => {
   const { addToTrash, trash } = useTrash();
   const review = useReviewSystem();
   const funCards = useFunCards();
+  const affinity = useDevAffinity();
   const cardsSinceLastReview = useRef(0);
   const cardsSinceLastFun = useRef(0);
 
@@ -173,9 +175,10 @@ const Index = () => {
       if ((item.kind === "fact" || item.kind === "reshow") && !observedCards.current.has(item.uid)) {
         observedCards.current.add(item.uid);
         review.markSeen(item.data as Fact);
+        affinity.addCardSeen();
       }
     });
-  }, [feed, review]);
+  }, [feed, review, affinity]);
 
   useEffect(() => {
     const sourceFacts = activeCategory === "all" ? facts : facts.filter(f => f.category === activeCategory);
@@ -207,6 +210,9 @@ const Index = () => {
         onCategoryChange={setActiveCategory}
         trashCount={trash.length}
         honorificTitle={review.correctCount > 0 ? review.honorificTitle : undefined}
+        affinityLevel={affinity.currentLevel}
+        affinityProgress={affinity.progress}
+        affinityNextLevel={affinity.nextLevel}
       />
       <main className="w-full">
         {feed.map((item, index) => {
@@ -217,12 +223,12 @@ const Index = () => {
               {item.kind === "review" ? (
                 <ReviewQuizCard
                   quiz={item.data as ReviewQuiz}
-                  onCorrect={review.handleCorrect}
+                  onCorrect={(q) => { review.handleCorrect(q); affinity.addQuizCorrect(); }}
                   onWrong={review.handleWrong}
                   honorificTitle={review.honorificTitle}
                 />
               ) : item.kind === "fun" ? (
-                <FunCard type={item.data as FunCardType} />
+                <FunCard type={item.data as FunCardType} affinityLevel={affinity.currentLevel.level} />
               ) : (
                 <SwipeableCard onSwipeLeft={() => handleSwipeLeft(item)}>
                   {renderFeedItemContent(item)}

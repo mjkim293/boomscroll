@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { cn } from "@/lib/utils";
 import type { FunCardType } from "@/hooks/useFunCards";
+import { getLevelForPoints } from "@/hooks/useDevAffinity";
 
 // ====== SHARED WRAPPER ======
 function FunWrapper({ emoji, label, children }: { emoji: string; label: string; children: React.ReactNode }) {
@@ -773,37 +774,65 @@ function AbsurdDebate() {
 }
 
 // ====== 21. DEV TMI ======
-const devTmis = [
-  { emoji: "🧠", tmi: "개발자의 MBTI: INTP (놀랍지 않죠)", category: "성격" },
-  { emoji: "☕", tmi: "이 앱을 만들면서 커피 47잔을 마셨습니다. 아메리카노 only.", category: "개발" },
-  { emoji: "🌙", tmi: "이 Fun 카드 코너는 새벽 3시에 '이거 개웃기겠다'라는 생각으로 만들었습니다", category: "개발" },
-  { emoji: "🐱", tmi: "고양이 집사입니다. 코딩할 때 키보드 위에 올라옴. 매번.", category: "일상" },
-  { emoji: "📚", tmi: "위키피디아 토끼굴에 빠지면 평균 2시간을 잃습니다. 이 앱은 그 습관의 산물입니다.", category: "취미" },
-  { emoji: "🍜", tmi: "라면은 반드시 신라면 + 계란. 협상 불가.", category: "음식" },
-  { emoji: "😴", tmi: "이 앱의 절반은 '자야 하는데 코딩이 재밌어서' 만들어졌습니다", category: "개발" },
-  { emoji: "🎵", tmi: "코딩할 때 BGM: 로파이 힙합 or 한스 짐머. 중간은 없음.", category: "취미" },
-  { emoji: "🤓", tmi: "이 앱을 만든 이유: SNS 하면서 '이 시간에 뭔가 배우면 좋겠다'고 생각한 게 시작", category: "개발" },
-  { emoji: "🧩", tmi: "수학 문제 푸는 게 취미입니다. 네, 진짜로요.", category: "취미" },
-  { emoji: "🌶️", tmi: "매운 음식을 못 먹는 INTP입니다. Ne가 향신료를 거부합니다.", category: "음식" },
-  { emoji: "💻", tmi: "모니터 3개 씁니다. 하나는 코드, 하나는 Stack Overflow, 하나는 유튜브 (솔직)", category: "개발" },
-  { emoji: "📱", tmi: "이 앱을 테스트한다며 2시간 동안 자기가 만든 퀴즈를 풀었습니다", category: "개발" },
-  { emoji: "🛌", tmi: "인생 목표: 누워서 돈 벌기. 이 앱이 그 첫걸음입니다. (아마)", category: "인생" },
-  { emoji: "🎮", tmi: "게임 장르 취향: 전략/퍼즐 > 액션. 총 쏘는 것보다 머리 쓰는 게 좋음.", category: "취미" },
-  { emoji: "🐈‍⬛", tmi: "버그를 발견하면 '이것도 기능이다'라고 우기는 타입입니다", category: "개발" },
-  { emoji: "🤔", tmi: "샤워할 때 최고의 아이디어가 떠오릅니다. 방수 노트북이 필요합니다.", category: "일상" },
-  { emoji: "📊", tmi: "INTP답게 이 앱의 모든 기능에 대해 3시간 분석 → 30분 구현 패턴입니다", category: "성격" },
-  { emoji: "🍕", tmi: "피자 토핑 논쟁에서는 '파인애플 허용파'입니다. 논쟁 환영.", category: "음식" },
-  { emoji: "💤", tmi: "이 앱의 '아무 의미 없는 타이머'를 직접 3번 돌려보고 혼자 웃었습니다", category: "개발" },
-  { emoji: "🧪", tmi: "Ti 유저라서 '이게 왜 되지?'보다 '이게 왜 안 되지?'를 더 자주 말합니다", category: "성격" },
-  { emoji: "🌍", tmi: "여행 스타일: 관광지 X, 현지 골목 탐험 + 이상한 박물관 찾기", category: "취미" },
-  { emoji: "📝", tmi: "To-do 리스트를 만드는 것 자체를 to-do 리스트에 넣는 사람입니다", category: "성격" },
-  { emoji: "🎬", tmi: "영화 볼 때 과학적 오류를 찾으면 못 참습니다. '저건 물리법칙 위반인데...'", category: "취미" },
-  { emoji: "🖤", tmi: "이 앱의 다크모드를 먼저 만들고 라이트모드는 나중에 만들었습니다. 당연하잖아요.", category: "개발" },
+interface TieredTMI {
+  emoji: string;
+  tmi: string;
+  category: string;
+  minLevel: number; // 0-8
+}
+
+const devTmis: TieredTMI[] = [
+  // Level 0 - 낯선 사이
+  { emoji: "🧠", tmi: "개발자의 MBTI: INTP (놀랍지 않죠)", category: "성격", minLevel: 0 },
+  { emoji: "☕", tmi: "이 앱을 만들면서 커피 47잔을 마셨습니다. 아메리카노 only.", category: "개발", minLevel: 0 },
+  { emoji: "🌙", tmi: "이 Fun 카드 코너는 새벽 3시에 '이거 개웃기겠다'라는 생각으로 만들었습니다", category: "개발", minLevel: 0 },
+  { emoji: "🤓", tmi: "이 앱을 만든 이유: SNS 하면서 '이 시간에 뭔가 배우면 좋겠다'고 생각한 게 시작", category: "개발", minLevel: 0 },
+  // Level 1 - 눈인사
+  { emoji: "🐱", tmi: "고양이 집사입니다. 코딩할 때 키보드 위에 올라옴. 매번.", category: "일상", minLevel: 1 },
+  { emoji: "📚", tmi: "위키피디아 토끼굴에 빠지면 평균 2시간을 잃습니다. 이 앱은 그 습관의 산물입니다.", category: "취미", minLevel: 1 },
+  { emoji: "🍜", tmi: "라면은 반드시 신라면 + 계란. 협상 불가.", category: "음식", minLevel: 1 },
+  // Level 2 - 아는 사이
+  { emoji: "😴", tmi: "이 앱의 절반은 '자야 하는데 코딩이 재밌어서' 만들어졌습니다", category: "개발", minLevel: 2 },
+  { emoji: "🎵", tmi: "코딩할 때 BGM: 로파이 힙합 or 한스 짐머. 중간은 없음.", category: "취미", minLevel: 2 },
+  { emoji: "🧩", tmi: "수학 문제 푸는 게 취미입니다. 네, 진짜로요.", category: "취미", minLevel: 2 },
+  // Level 3 - 카톡 친구
+  { emoji: "🌶️", tmi: "매운 음식을 못 먹는 INTP입니다. Ne가 향신료를 거부합니다.", category: "음식", minLevel: 3 },
+  { emoji: "💻", tmi: "모니터 3개 씁니다. 하나는 코드, 하나는 Stack Overflow, 하나는 유튜브 (솔직)", category: "개발", minLevel: 3 },
+  { emoji: "📱", tmi: "이 앱을 테스트한다며 2시간 동안 자기가 만든 퀴즈를 풀었습니다", category: "개발", minLevel: 3 },
+  // Level 4 - 밥 한번 먹자
+  { emoji: "🛌", tmi: "인생 목표: 누워서 돈 벌기. 이 앱이 그 첫걸음입니다. (아마)", category: "인생", minLevel: 4 },
+  { emoji: "🎮", tmi: "게임 장르 취향: 전략/퍼즐 > 액션. 총 쏘는 것보다 머리 쓰는 게 좋음.", category: "취미", minLevel: 4 },
+  { emoji: "🐈‍⬛", tmi: "버그를 발견하면 '이것도 기능이다'라고 우기는 타입입니다", category: "개발", minLevel: 4 },
+  // Level 5 - 진짜 친구
+  { emoji: "🤔", tmi: "샤워할 때 최고의 아이디어가 떠오릅니다. 방수 노트북이 필요합니다.", category: "일상", minLevel: 5 },
+  { emoji: "📊", tmi: "INTP답게 이 앱의 모든 기능에 대해 3시간 분석 → 30분 구현 패턴입니다", category: "성격", minLevel: 5 },
+  { emoji: "🍕", tmi: "피자 토핑 논쟁에서는 '파인애플 허용파'입니다. 논쟁 환영.", category: "음식", minLevel: 5 },
+  // Level 6 - 찐친
+  { emoji: "💤", tmi: "이 앱의 '아무 의미 없는 타이머'를 직접 3번 돌려보고 혼자 웃었습니다", category: "개발", minLevel: 6 },
+  { emoji: "🧪", tmi: "Ti 유저라서 '이게 왜 되지?'보다 '이게 왜 안 되지?'를 더 자주 말합니다", category: "성격", minLevel: 6 },
+  { emoji: "💔", tmi: "전 여자친구한테 '넌 나보다 코드를 더 좋아하는 것 같아'라는 말을 들었습니다. 반박 못함.", category: "연애", minLevel: 6 },
+  // Level 7 - 영혼의 동반자
+  { emoji: "🌍", tmi: "여행 스타일: 관광지 X, 현지 골목 탐험 + 이상한 박물관 찾기", category: "취미", minLevel: 7 },
+  { emoji: "📝", tmi: "To-do 리스트를 만드는 것 자체를 to-do 리스트에 넣는 사람입니다", category: "성격", minLevel: 7 },
+  { emoji: "🥲", tmi: "가끔 이 앱 유저가 진짜 재밌어하는지 불안합니다. 근데 물어볼 용기는 없음.", category: "속마음", minLevel: 7 },
+  { emoji: "🫣", tmi: "이 앱이 대박나면 개발자 그만두고 카페 차릴 생각을 매일 합니다", category: "속마음", minLevel: 7 },
+  // Level 8 - 공동 창업자
+  { emoji: "🎬", tmi: "영화 볼 때 과학적 오류를 찾으면 못 참습니다. '저건 물리법칙 위반인데...'", category: "취미", minLevel: 8 },
+  { emoji: "🖤", tmi: "이 앱의 다크모드를 먼저 만들고 라이트모드는 나중에 만들었습니다. 당연하잖아요.", category: "개발", minLevel: 8 },
+  { emoji: "🫶", tmi: "솔직히 이 앱 만들면서 제일 행복했습니다. 쓰는 사람이 있다는 게 아직도 신기해요.", category: "속마음", minLevel: 8 },
+  { emoji: "🔐", tmi: "언젠가 유저들이랑 오프라인 모임을 하는 게 비밀 버킷리스트입니다", category: "속마음", minLevel: 8 },
 ];
 
-function DevTMI() {
-  const [tmi, setTmi] = useState(() => devTmis[Math.floor(Math.random() * devTmis.length)]);
+function DevTMI({ affinityLevel }: { affinityLevel: number }) {
+  const available = devTmis.filter(t => t.minLevel <= affinityLevel);
+  const locked = devTmis.filter(t => t.minLevel > affinityLevel);
+  const [tmi, setTmi] = useState(() => available[Math.floor(Math.random() * available.length)]);
   const [liked, setLiked] = useState(false);
+
+  const nextLockedLevel = locked.length > 0 ? Math.min(...locked.map(t => t.minLevel)) : null;
+  const nextLevelName = nextLockedLevel !== null
+    ? ["낯선 사이","눈인사","아는 사이","카톡 친구","밥 한번 먹자","진짜 친구","찐친","영혼의 동반자","공동 창업자"][nextLockedLevel]
+    : null;
 
   return (
     <FunWrapper emoji="👨‍💻" label="개발자 TMI">
@@ -816,6 +845,16 @@ function DevTMI() {
           </div>
         </div>
       </div>
+
+      {locked.length > 0 && (
+        <div className="mt-2 flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-muted/50">
+          <span className="text-xs">🔒</span>
+          <span className="text-[10px] text-muted-foreground">
+            {locked.length}개 TMI 잠김 — "{nextLevelName}" 단계에서 해금
+          </span>
+        </div>
+      )}
+
       <div className="flex items-center justify-between mt-3">
         <button
           onClick={() => setLiked(!liked)}
@@ -823,8 +862,11 @@ function DevTMI() {
         >
           {liked ? "❤️ 공감됨" : "🤍 공감"}
         </button>
-        <button onClick={() => setTmi(devTmis[Math.floor(Math.random() * devTmis.length)])} className="text-[10px] text-primary/60 active:text-primary">
-          다른 TMI 보기
+        <button onClick={() => {
+          const next = available[Math.floor(Math.random() * available.length)];
+          setTmi(next);
+        }} className="text-[10px] text-primary/60 active:text-primary">
+          다른 TMI 보기 ({available.length}개)
         </button>
       </div>
     </FunWrapper>
@@ -1026,7 +1068,7 @@ function DevVote() {
 }
 
 // ====== EXPORT ======
-export function FunCard({ type }: { type: FunCardType }) {
+export function FunCard({ type, affinityLevel }: { type: FunCardType; affinityLevel?: number }) {
   switch (type) {
     case "meal": return <MealRoulette />;
     case "magic8": return <Magic8Ball />;
@@ -1048,7 +1090,7 @@ export function FunCard({ type }: { type: FunCardType }) {
     case "conspiracy": return <ConspiracyTheory />;
     case "pickup": return <NerdyPickupLine />;
     case "debate": return <AbsurdDebate />;
-    case "devtmi": return <DevTMI />;
+    case "devtmi": return <DevTMI affinityLevel={affinityLevel ?? 0} />;
     case "devquiz": return <DevQuiz />;
     case "devfeedback": return <DevFeedback />;
     case "devvote": return <DevVote />;
