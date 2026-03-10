@@ -20,6 +20,7 @@ import { SimonGame } from "@/components/SimonGame";
 import { StroopGame } from "@/components/StroopGame";
 import { SwipeableCard } from "@/components/SwipeableCard";
 import { SupportCard } from "@/components/SupportCard";
+import { MilestoneCard, getMilestoneForIndex } from "@/components/MilestoneCard";
 import { facts, Category, Fact } from "@/data/facts";
 import { allMixedContent, MixedContent } from "@/data/mixed-content";
 import { useTrash } from "@/hooks/useTrash";
