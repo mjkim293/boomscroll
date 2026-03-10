@@ -567,6 +567,7 @@ function UselessCertificate() {
 function GhostDetector() {
   const [scanning, setScanning] = useState(false);
   const [result, setResult] = useState<string | null>(null);
+  const [retries, setRetries] = useState(0);
   const results = [
     "👻 유령 0마리 감지. 안전합니다. (아마도)",
     "👻 유령 1마리 감지... 농담입니다. 0마리입니다.",
@@ -579,6 +580,7 @@ function GhostDetector() {
   const scan = () => {
     setResult(null);
     setScanning(true);
+    setRetries(r => r + 1);
     setTimeout(() => {
       setResult(results[Math.floor(Math.random() * results.length)]);
       setScanning(false);
@@ -599,7 +601,7 @@ function GhostDetector() {
         ) : result ? (
           <div className="animate-fade-in">
             <p className="text-sm text-foreground leading-relaxed">{result}</p>
-            <button onClick={scan} className="mt-3 text-[10px] text-primary/60 active:text-primary">다시 스캔</button>
+            <RetryButton retriesUsed={retries} onRetry={scan} label="다시 스캔" />
           </div>
         ) : (
           <>
