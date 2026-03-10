@@ -68,7 +68,7 @@ export function SequentialTapGame() {
         const newLevel = level + 1;
         setLevelState(newLevel);
         setLevel(newLevel);
-        clearInterval(timerRef.current);
+        window.clearInterval(timerRef.current);
       } else {
         setNextIndex(index + 1);
       }
