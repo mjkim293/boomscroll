@@ -1,5 +1,5 @@
 import { Fact, categoryLabels } from "@/data/facts";
-import { Heart, Share2, Bookmark, ChevronDown, ExternalLink } from "lucide-react";
+import { Heart, Share2, Bookmark, ChevronDown, ExternalLink, BookOpen } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { InAppBrowser } from "@/components/InAppBrowser";
