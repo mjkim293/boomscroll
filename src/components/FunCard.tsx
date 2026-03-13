@@ -527,14 +527,7 @@ function GhostDetector() {
 }
 
 // ====== 15. TODAY'S COLOR ======
-const colorMeanings = [
-  { color: "hsl(0, 70%, 50%)", name: "열정의 빨강", meaning: "오늘 당신의 아우라가 불타고 있습니다. 카페인을 줄이세요.", hex: "#CC3333" },
-  { color: "hsl(210, 70%, 50%)", name: "사색의 파랑", meaning: "깊은 생각에 빠지기 좋은 날. 물을 많이 마시세요.", hex: "#2266CC" },
-  { color: "hsl(120, 50%, 45%)", name: "균형의 초록", meaning: "자연이 당신을 부르고 있습니다. 식물 하나 사세요.", hex: "#39A639" },
-  { color: "hsl(45, 90%, 55%)", name: "영감의 노랑", meaning: "아이디어가 샘솟을 예정입니다. 메모장 준비하세요.", hex: "#E6B822" },
-  { color: "hsl(270, 60%, 55%)", name: "신비의 보라", meaning: "우주와 연결된 날. 별을 보면 좋겠지만 낮이면 천장이라도.", hex: "#8844BB" },
-  { color: "hsl(30, 80%, 55%)", name: "따뜻한 오렌지", meaning: "사회적 에너지가 충만합니다. 누군가에게 연락하세요.", hex: "#DD8822" },
-];
+// colorMeanings imported from data file
 
 function TodaysColor() {
   const [c] = useState(() => colorMeanings[Math.floor(Math.random() * colorMeanings.length)]);
