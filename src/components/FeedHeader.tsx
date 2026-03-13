@@ -31,6 +31,8 @@ const categories: (Category | "all")[] = ["all", "science", "history", "psycholo
 
 export function FeedHeader({ activeCategory, onCategoryChange, trashCount = 0, honorificTitle, affinityLevel, affinityProgress = 0, affinityNextLevel }: FeedHeaderProps) {
   const navigate = useNavigate();
+  const { language, t } = useLanguage();
+  const localizedCategoryLabels = getLocalizedCategoryLabels(language);
 
   return (
     <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border">
