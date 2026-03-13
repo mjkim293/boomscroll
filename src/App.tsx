@@ -5,6 +5,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { WikiProvider } from "@/contexts/WikiContext";
+import { LanguageProvider } from "@/contexts/LanguageContext";
 import { useTrash } from "@/hooks/useTrash";
 import { NicknameScreen, getNickname } from "@/components/NicknameScreen";
 import Index from "./pages/Index.tsx";
