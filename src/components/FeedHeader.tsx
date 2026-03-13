@@ -62,6 +62,7 @@ export function FeedHeader({ activeCategory, onCategoryChange, trashCount = 0, h
           </div>
         )}
         <div className="flex items-center gap-1">
+          <LanguageToggle />
           <WikiSettings />
           <button
             onClick={() => navigate("/trash")}
