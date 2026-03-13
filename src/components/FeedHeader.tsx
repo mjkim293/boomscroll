@@ -1,8 +1,11 @@
 import { Brain, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { Category, categoryLabels, categoryEmojis } from "@/data/facts";
+import { Category, categoryEmojis } from "@/data/facts";
 import { cn } from "@/lib/utils";
 import { WikiSettings } from "@/components/WikiSettings";
+import { LanguageToggle } from "@/components/LanguageToggle";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { getLocalizedCategoryLabels } from "@/data/localized-data";
 import type { AffinityLevel } from "@/hooks/useDevAffinity";
 
 const categoryColorMap: Record<string, string> = {
@@ -28,6 +31,8 @@ const categories: (Category | "all")[] = ["all", "science", "history", "psycholo
 
 export function FeedHeader({ activeCategory, onCategoryChange, trashCount = 0, honorificTitle, affinityLevel, affinityProgress = 0, affinityNextLevel }: FeedHeaderProps) {
   const navigate = useNavigate();
+  const { language, t } = useLanguage();
+  const localizedCategoryLabels = getLocalizedCategoryLabels(language);
 
   return (
     <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border">
@@ -57,6 +62,7 @@ export function FeedHeader({ activeCategory, onCategoryChange, trashCount = 0, h
           </div>
         )}
         <div className="flex items-center gap-1">
+          <LanguageToggle />
           <WikiSettings />
           <button
             onClick={() => navigate("/trash")}
@@ -85,7 +91,7 @@ export function FeedHeader({ activeCategory, onCategoryChange, trashCount = 0, h
                 : "border-border text-muted-foreground active:text-foreground"
             )}
           >
-            {cat === "all" ? "✨ 전체" : `${categoryEmojis[cat]} ${categoryLabels[cat]}`}
+            {cat === "all" ? `✨ ${t("전체", "All")}` : `${categoryEmojis[cat]} ${localizedCategoryLabels[cat]}`}
           </button>
         ))}
       </div>
