@@ -1,8 +1,11 @@
 import { Brain, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { Category, categoryLabels, categoryEmojis } from "@/data/facts";
+import { Category, categoryEmojis } from "@/data/facts";
 import { cn } from "@/lib/utils";
 import { WikiSettings } from "@/components/WikiSettings";
+import { LanguageToggle } from "@/components/LanguageToggle";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { getLocalizedCategoryLabels } from "@/data/localized-data";
 import type { AffinityLevel } from "@/hooks/useDevAffinity";
 
 const categoryColorMap: Record<string, string> = {
