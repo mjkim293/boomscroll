@@ -51,13 +51,15 @@ const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <WikiProvider>
-          <Toaster />
-          <Sonner />
-          <BrowserRouter>
-            <AppRoutes />
-          </BrowserRouter>
-        </WikiProvider>
+        <LanguageProvider>
+          <WikiProvider>
+            <Toaster />
+            <Sonner />
+            <BrowserRouter>
+              <AppRoutes />
+            </BrowserRouter>
+          </WikiProvider>
+        </LanguageProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );

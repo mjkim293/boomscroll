@@ -91,7 +91,7 @@ export function FeedHeader({ activeCategory, onCategoryChange, trashCount = 0, h
                 : "border-border text-muted-foreground active:text-foreground"
             )}
           >
-            {cat === "all" ? "✨ 전체" : `${categoryEmojis[cat]} ${categoryLabels[cat]}`}
+            {cat === "all" ? `✨ ${t("전체", "All")}` : `${categoryEmojis[cat]} ${localizedCategoryLabels[cat]}`}
           </button>
         ))}
       </div>
