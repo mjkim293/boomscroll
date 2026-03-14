@@ -2,9 +2,11 @@ import { QuoteItem } from "@/data/mixed-content";
 import { Heart } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export function QuoteCard({ item }: { item: QuoteItem }) {
   const [liked, setLiked] = useState(false);
+  const { t } = useLanguage();
 
   return (
     <article className="border-b border-border px-4 py-5">
@@ -12,7 +14,7 @@ export function QuoteCard({ item }: { item: QuoteItem }) {
         <div className="text-3xl pt-1 select-none">{item.emoji}</div>
         <div className="flex-1 min-w-0">
           <span className="text-xs font-medium px-2 py-0.5 rounded-full border border-accent/30 bg-accent/10 text-accent">
-            명언
+            {t("명언", "Quote")}
           </span>
 
           <blockquote className="font-display font-semibold text-lg sm:text-xl text-foreground mt-3 mb-3 leading-snug italic">
@@ -31,7 +33,7 @@ export function QuoteCard({ item }: { item: QuoteItem }) {
             )}
           >
             <Heart className={cn("w-4 h-4", liked && "fill-current")} />
-            <span>{liked ? "좋아요" : "좋아요"}</span>
+            <span>{t("좋아요", "Like")}</span>
           </button>
         </div>
       </div>

@@ -2,11 +2,13 @@ import { QuizItem } from "@/data/mixed-content";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { CheckCircle2, XCircle } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export function QuizCard({ item }: { item: QuizItem }) {
   const [selected, setSelected] = useState<number | null>(null);
   const isCorrect = selected === item.answerIndex;
   const answered = selected !== null;
+  const { t } = useLanguage();
 
   return (
     <article className="border-b border-border px-4 py-5">
@@ -14,7 +16,7 @@ export function QuizCard({ item }: { item: QuizItem }) {
         <div className="text-3xl pt-1 select-none">{item.emoji}</div>
         <div className="flex-1 min-w-0">
           <span className="text-xs font-medium px-2 py-0.5 rounded-full border border-primary/30 bg-primary/10 text-primary">
-            퀴즈
+            {t("퀴즈", "Quiz")}
           </span>
 
           <h2 className="font-display font-semibold text-base sm:text-lg text-foreground mt-2 mb-3 leading-snug">
@@ -52,7 +54,7 @@ export function QuizCard({ item }: { item: QuizItem }) {
               "mt-3 text-sm leading-relaxed p-3 rounded-lg",
               isCorrect ? "bg-green-500/5 text-green-300/90" : "bg-red-500/5 text-red-300/90"
             )}>
-              <span className="font-medium">{isCorrect ? "정답! 🎉" : "오답 😅"}</span>{" "}
+              <span className="font-medium">{isCorrect ? t("정답! 🎉", "Correct! 🎉") : t("오답 😅", "Wrong 😅")}</span>{" "}
               {item.explanation}
             </div>
           )}

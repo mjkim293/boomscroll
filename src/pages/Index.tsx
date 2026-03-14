@@ -23,8 +23,10 @@ import { SupportCard } from "@/components/SupportCard";
 import { MilestoneCard, getMilestoneForIndex } from "@/components/MilestoneCard";
 import { ReviewQuizCard } from "@/components/ReviewQuizCard";
 import { FunCard } from "@/components/FunCard";
-import { facts, Category, Fact } from "@/data/facts";
-import { allMixedContent, MixedContent } from "@/data/mixed-content";
+import { Category, Fact } from "@/data/facts";
+import { MixedContent } from "@/data/mixed-content";
+import { getLocalizedFacts, getLocalizedMixedContent } from "@/data/localized-data";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { useTrash } from "@/hooks/useTrash";
 import { useReviewSystem, ReviewQuiz } from "@/hooks/useReviewSystem";
 import { useFunCards, FunCardType } from "@/hooks/useFunCards";
@@ -79,7 +81,7 @@ function renderFeedItemContent(item: FeedItem) {
   if (item.kind === "fact" || item.kind === "reshow") {
     return <FactCard fact={item.data as Fact} isReshow={item.kind === "reshow"} />;
   }
-  if (item.kind === "review") return null; // handled separately
+  if (item.kind === "review") return null;
   const mixed = item.data as MixedContent;
   switch (mixed.type) {
     case "quiz": return <QuizCard item={mixed} />;
@@ -110,9 +112,10 @@ function renderFeedItemContent(item: FeedItem) {
 }
 
 const Index = () => {
+  const { language, t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState<Category | "all">("all");
   const [feed, setFeed] = useState<FeedItem[]>(() =>
-    generateBatch(facts, allMixedContent, 0, "all")
+    generateBatch(getLocalizedFacts(language), getLocalizedMixedContent(language), 0, "all")
   );
   const [loading, setLoading] = useState(false);
   const loaderRef = useRef<HTMLDivElement>(null);
@@ -123,25 +126,23 @@ const Index = () => {
   const affinity = useDevAffinity();
   const cardsSinceLastReview = useRef(0);
   const cardsSinceLastFun = useRef(0);
-
-  // Track seen facts
   const observedCards = useRef<Set<string>>(new Set());
 
   const loadMore = useCallback(() => {
     setLoading(true);
     setTimeout(() => {
-      const sourceFacts = activeCategory === "all" ? facts : facts.filter(f => f.category === activeCategory);
-      let newBatch = generateBatch(sourceFacts, allMixedContent, batchCounter.current, activeCategory);
+      const allFacts = getLocalizedFacts(language);
+      const allMixed = getLocalizedMixedContent(language);
+      const sourceFacts = activeCategory === "all" ? allFacts : allFacts.filter(f => f.category === activeCategory);
+      let newBatch = generateBatch(sourceFacts, allMixed, batchCounter.current, activeCategory);
       batchCounter.current += 1;
 
-      // Inject review quizzes and reshows into the batch
       const enriched: FeedItem[] = [];
       for (const item of newBatch) {
         enriched.push(item);
         cardsSinceLastReview.current++;
         cardsSinceLastFun.current++;
 
-        // Every 7 cards, try review quiz or reshow
         if (cardsSinceLastReview.current >= 7) {
           const reshow = review.popReshow();
           if (reshow) {
@@ -156,7 +157,6 @@ const Index = () => {
           }
         }
 
-        // Every ~12 cards, inject a fun card
         if (cardsSinceLastFun.current >= 10 + Math.floor(Math.random() * 5)) {
           const funType = funCards.getRandomFunCard();
           enriched.push({ kind: "fun", data: funType, uid: `fun-${funType}-${Date.now()}-${Math.random()}` });
@@ -167,9 +167,8 @@ const Index = () => {
       setFeed((prev) => [...prev, ...enriched]);
       setLoading(false);
     }, 300);
-  }, [activeCategory, review]);
+  }, [activeCategory, review, language]);
 
-  // Mark facts as seen when they scroll into view
   useEffect(() => {
     feed.forEach((item) => {
       if ((item.kind === "fact" || item.kind === "reshow") && !observedCards.current.has(item.uid)) {
@@ -181,11 +180,13 @@ const Index = () => {
   }, [feed, review, affinity]);
 
   useEffect(() => {
-    const sourceFacts = activeCategory === "all" ? facts : facts.filter(f => f.category === activeCategory);
+    const allFacts = getLocalizedFacts(language);
+    const allMixed = getLocalizedMixedContent(language);
+    const sourceFacts = activeCategory === "all" ? allFacts : allFacts.filter(f => f.category === activeCategory);
     batchCounter.current = 1;
     cardsSinceLastReview.current = 0;
-    setFeed(generateBatch(sourceFacts, allMixedContent, 0, activeCategory));
-  }, [activeCategory]);
+    setFeed(generateBatch(sourceFacts, allMixed, 0, activeCategory));
+  }, [activeCategory, language]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -216,7 +217,7 @@ const Index = () => {
       />
       <main className="w-full">
         {feed.map((item, index) => {
-          const milestone = getMilestoneForIndex(index);
+          const milestone = getMilestoneForIndex(index, language);
           return (
             <div key={item.uid}>
               {milestone && <MilestoneCard milestone={milestone} />}
@@ -240,9 +241,9 @@ const Index = () => {
         })}
         <div ref={loaderRef} className="py-8 text-center text-sm text-muted-foreground">
           {loading ? (
-            <span className="animate-pulse">새로운 콘텐츠를 불러오는 중... 🧠</span>
+            <span className="animate-pulse">{t("새로운 콘텐츠를 불러오는 중... 🧠", "Loading new content... 🧠")}</span>
           ) : (
-            <span>스크롤하면 더 나와요 ✨</span>
+            <span>{t("스크롤하면 더 나와요 ✨", "Scroll for more ✨")}</span>
           )}
         </div>
       </main>
