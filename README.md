@@ -1,4 +1,4 @@
-# Boomscroll.
+# 💡 Boomscroll.
 
 **Socially acceptable doomscrolling.**
 
