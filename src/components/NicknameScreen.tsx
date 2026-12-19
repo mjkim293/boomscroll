@@ -81,7 +81,7 @@ export function NicknameScreen({ onComplete }: { onComplete: (name: string) => v
         {/* Header */}
         <div className="text-center space-y-2">
           <div className="text-5xl mb-4">🧠</div>
-          <h1 className="font-display font-bold text-2xl text-foreground">BrainFeed</h1>
+          <h1 className="font-display font-bold text-2xl text-foreground">Boomscroll</h1>
           <p className="text-sm text-muted-foreground">당신의 이름을 지어드리겠습니다</p>
         </div>
 

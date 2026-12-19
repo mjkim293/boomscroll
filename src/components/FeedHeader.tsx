@@ -39,7 +39,7 @@ export function FeedHeader({ activeCategory, onCategoryChange, trashCount = 0, h
       <div className="px-4 py-3 flex items-center gap-3">
         <Brain className="w-6 h-6 text-primary shrink-0" />
         <div className="flex-1 min-w-0">
-          <h1 className="font-display font-bold text-lg text-foreground leading-tight">BrainFeed</h1>
+          <h1 className="font-display font-bold text-lg text-foreground leading-tight">Boomscroll</h1>
           {honorificTitle && (
             <p className="text-[10px] text-primary/70 truncate leading-tight" title={honorificTitle}>
               ✨ {honorificTitle}
