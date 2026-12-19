@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
 import { cn } from "@/lib/utils";
-import { RotateCcw, Sparkles, AlertTriangle } from "lucide-react";
+import { RotateCcw, Sparkles, AlertTriangle, Lightbulb } from "lucide-react";
 
 const STORAGE_KEY = "brainfeed-nickname";
 
@@ -80,9 +80,9 @@ export function NicknameScreen({ onComplete }: { onComplete: (name: string) => v
       <div className={cn("w-full max-w-sm space-y-8 transition-all duration-500", fadeIn ? "animate-fade-in" : "")}>
         {/* Header */}
         <div className="text-center space-y-2">
-          <div className="text-5xl mb-4">🧠</div>
-          <h1 className="font-display font-bold text-2xl text-foreground">Boomscroll</h1>
-          <p className="text-sm text-muted-foreground">당신의 이름을 지어드리겠습니다</p>
+          <Lightbulb className="w-12 h-12 mx-auto mb-4 text-primary" aria-hidden="true" />
+          <h1 className="font-display font-bold text-2xl text-foreground">Boomscroll.</h1>
+          <p className="text-sm text-muted-foreground">Socially acceptable doomscrolling.</p>
         </div>
 
         {/* Nickname Display */}

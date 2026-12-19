@@ -1,4 +1,4 @@
-import { Brain, Trash2 } from "lucide-react";
+import { Lightbulb, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Category, categoryEmojis } from "@/data/facts";
 import { cn } from "@/lib/utils";
@@ -37,9 +37,10 @@ export function FeedHeader({ activeCategory, onCategoryChange, trashCount = 0, h
   return (
     <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border">
       <div className="px-4 py-3 flex items-center gap-3">
-        <Brain className="w-6 h-6 text-primary shrink-0" />
+        <Lightbulb className="w-6 h-6 text-primary shrink-0" aria-hidden="true" />
         <div className="flex-1 min-w-0">
-          <h1 className="font-display font-bold text-lg text-foreground leading-tight">Boomscroll</h1>
+          <h1 className="font-display font-bold text-lg text-foreground leading-tight">Boomscroll.</h1>
+          <p className="text-[10px] text-muted-foreground leading-tight">Socially acceptable doomscrolling.</p>
           {honorificTitle && (
             <p className="text-[10px] text-primary/70 truncate leading-tight" title={honorificTitle}>
               ✨ {honorificTitle}
