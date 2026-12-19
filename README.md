@@ -1,4 +1,4 @@
-# 💡 Boomscroll.
+# Boomscroll.
 
 **Socially acceptable doomscrolling.**
 
@@ -6,77 +6,115 @@
 
 ---
 
+## English
+
+You were going to scroll anyway. Might as well learn something.
+
+Boomscroll is a web app for people who want intellectual stimulation but aren't particularly enthusiastic about putting their phones down.
+
+Read a science fact. Decode a hieroglyph. Fall into a thought experiment. Discover what animal you allegedly were in a past life. Finally, decide what to eat for dinner.
+
+All in the same feed. There is no particular order to this.
+
+### Things that somehow became features
+
+| Feature | What it does |
+| --- | --- |
+| Accidental learning | Science, history, psychology, nature, technology, and language. Rabbit holes included. |
+| Unsolicited intellectual challenges | Quizzes, vocabulary, real-or-fake challenges, deductions, thought experiments, art, literature, hieroglyphs, and quotes. |
+| Remember that one? | Previously seen facts come back as quizzes. Get one wrong and its source card returns. Get it right and the fact leaves the quiz pool for the current session. |
+| Unreasonably prestigious titles | Your title gets increasingly ridiculous as you answer correctly. Comes with no actual authority. |
+| Brain-finger coordination | Reaction speed, pattern memory, sequential tapping, and Stroop mini-games. The app may occasionally pick a fight with you. |
+| 24 types of questionable entertainment | Meal roulette, Magic 8 Ball, past-life animals, daily superpowers, BGM recommendations, ghost detection, excuse generators, and more. Don't ask why these are in an educational app. |
+| Befriend the developer | Unlock developer trivia through affinity levels, preference quizzes, messages, and polls. Nobody asked for this, either. |
+| Scrolling milestones | Get rewarded for continuing to scroll. Whether congratulations are in order is debatable. |
+| Wiki rabbit holes | Open Wikipedia or Namu Wiki from supported keywords. A three-minute reminder gently suggests that you come back. |
+| Assigned identity | Three generated nicknames, including the first. Use your final chance and that name is yours, at least in this browser. |
+| Korean / English mode | Switch languages freely. Japanese is planned for a future update. |
+| Card trash | Revisit discarded cards or remove them from the trash list. |
+
+### Frequently Unasked Questions
+
+**Is this a productivity app?**  
+Let's not get carried away.
+
+**Is this an educational app?**  
+Technically.
+
+**Will this cure my doomscrolling habit?**  
+No promises. You might become more interesting at dinner parties, though.
+
+**Why can I befriend the developer?**  
+Why shouldn't you?
+
+### Technical stack & current state
+
+- **Frontend:** TypeScript / TSX, component-based interface
+- **Content:** Bundled local data in `src/data/`
+- **Persistence:** Browser `localStorage`
+- **Hosting:** Lovable
+- **Backend / authentication:** None; no API keys required for basic use.
+
+Nicknames, language and wiki preferences, affinity, some game records, and discarded cards are stored locally. No cross-device sync; clearing browser data removes these records, and some progress resets on refresh.
+
+Ranks, user counts, and poll results are fictional and intended for entertainment. Developer messages are stored locally and are not delivered. Some entertainment cards, affinity labels, and in-app browser text remain in Korean. Supernatural assessments are fictional, and BGM recommendations are predefined rather than AI-generated. The coffee button currently links to the general Buy Me a Coffee homepage, not a configured personal donation page.
+
+---
+
+Not every second of your life needs to be productive.
+
+But if you're going to keep scrolling, you might as well make it interesting.
+
+
 ## 한국어
 
+둠스크롤링을 줄이기 위해 스크롤하는 앱을 만들었습니다.
 
-손가락은 계속 내리고 싶은데, 타임라인의 소음에는 지쳤다면?
+과학, 역사, 심리, 언어, 예술부터 전생과 저녁 메뉴까지. 평소에는 굳이 찾아볼 일이 없는 것들이 한 피드에 나옵니다.
 
-Boomscroll은 무의미한 둠스크롤링을 **호기심, 지적 유희, 그리고 가끔은 완전히 쓸데없는 웃음**으로 바꿔보려는 웹 앱입니다. 과학 상식 하나, 사고실험 하나, 뜬금없는 식사 메뉴 룰렛 하나. 생각할 거리와 쉬어갈 거리가 같은 피드에 섞여 있습니다.
-
-공부하러 오는 곳은 아닙니다. 그냥 넘기다가 “잠깐, 이건 좀 재밌는데?” 하는 곳입니다.
+사용 시간이 줄어들지는 모르겠습니다. 그 시간에 상형문자를 하나쯤 더 알게 될 수는 있습니다.
 
 ### 주요 기능
 
 | 기능 | 설명 |
 | --- | --- |
-| 지식 피드 | 과학·역사·심리·자연·기술·언어 카드를 카테고리별로 탐색 |
-| 다양한 지적 유희 | 퀴즈, 진짜/가짜, 어휘, 명언, 사고실험, 추리, 명화·소설, 상형문자 콘텐츠 |
-| 아까 그거 기억나요? | 지나간 지식이 퀴즈로 다시 등장. 틀리면 관련 카드를 다시 노출하고, 맞춘 내용은 해당 세션의 재출제 대상에서 제외 |
-| 길어지는 호칭 | 정답을 맞힐수록 점점 과장되는 유저 호칭 |
-| 감각 미니게임 | 반응속도, 패턴 기억, 순서 탭, 스트룹 게임과 장난스러운 도발 |
-| 24종 Fun 카드 | 메뉴 룰렛, 매직 8볼, 전생 동물, 오늘의 초능력, BGM 추천, 유령 탐지기, 핑계 생성기 등 |
-| 개발자와 친해지기 | 호감도 단계에 따라 개발자 TMI 해금, 취향 퀴즈와 메시지·투표 코너 |
-| 스크롤 마일스톤 | 피드 중간에 등장하는 유머러스한 성취 카드 |
-| 키워드 위키 | 지원되는 키워드에서 Wikipedia / 나무위키 선택, 앱 내 열람과 3분 알림 |
-| 어처구니없는 닉네임 | 처음 포함 총 3번 자동 생성. 마지막 기회를 쓰면 강제 확정 |
-| 한국어 / 영어 모드 | 우측 언어 버튼으로 전환. 일본어는 향후 추가 예정 |
-| 카드 휴지통 | 넘겨서 버린 카드 목록 확인 및 휴지통에서 제거 |
+| 지식 피드 | 과학, 역사, 심리, 자연, 기술, 언어. 관심 있는 분야만 골라 볼 수 있습니다. |
+| 지적 유희 | 퀴즈, 진짜/가짜, 어휘, 명언, 사고실험, 추리, 명화, 소설, 상형문자. |
+| 아까 그거 | 아까 넘긴 카드가 퀴즈로 다시 나옵니다. 틀리면 원래 카드도 돌아옵니다. 맞히면 해당 세션 동안은 재출제하지 않습니다. |
+| 칭호 | 정답을 맞힐수록 호칭이 길어집니다. 직급과 처우에는 변동이 없습니다. |
+| 미니게임 | 반응속도, 패턴 기억, 순서 탭, 스트룹 게임. 앱과의 관계가 다소 서먹해질 수 있습니다. |
+| Fun 카드 | 메뉴 룰렛, 매직 8볼, 전생 동물, 오늘의 초능력, BGM 추천, 유령 탐지기, 핑계 생성기 등 24종. |
+| 개발자 호감도 | 호감도가 오르면 굳이 알 필요 없었던 정보를 더 알게 됩니다. |
+| 스크롤 업적 | 일정량을 스크롤하면 축하받습니다. 둠스크롤링 방지 앱입니다. |
+| 위키 탐방 | 지원하는 키워드에서 Wikipedia 또는 나무위키로 이동할 수 있습니다. 3분 후 알림이 옵니다. |
+| 닉네임 | 처음 받은 이름이 마음에 들지 않으면 두 번 더 뽑을 수 있습니다. 세 번째부터는 그냥 본인입니다. |
+| 한국어 / 영어 | 피드에서 언어를 전환할 수 있습니다. 일본어는 추후 추가 예정입니다. |
+| 카드 휴지통 | 지나간 카드 중 버린 카드를 확인하거나 휴지통 목록에서 제거할 수 있습니다. |
 
-### 현재 버전에 관한 안내
+### 자주 묻지 않는 질문
 
-- 별도 회원가입이나 앱 서버 없이 실행되는 프론트엔드 앱입니다. 콘텐츠는 `src/data/`에 포함되어 있으며 기본 실행에 API 키가 필요하지 않습니다.
-- 닉네임, 언어·위키 설정, 호감도, 일부 게임 기록과 휴지통 등은 브라우저의 `localStorage`에 저장됩니다. 기기 간 동기화는 없으며 브라우저 데이터를 지우면 해당 기록도 사라집니다. 일부 진행 상태는 새로고침 시 초기화됩니다.
-- 미니게임의 순위·유저 수와 Fun 카드 투표 수치는 **유머를 위한 가상 데이터**입니다. 실제 사용자 통계가 아닙니다.
-- 개발자에게 보내는 메시지는 현재 브라우저에만 저장되며, 개발자에게 실제 전송되지 않습니다.
-- 영어 콘텐츠와 언어 전환이 포함되어 있지만, 일부 Fun 카드·호감도·앱 내 브라우저 문구는 한국어로 남아 있습니다.
-- 초능력, 전생, 유령 탐지 등은 실제 분석 기능이 아닌 오락용 콘텐츠입니다. BGM은 준비된 추천 결과를 보여주며 AI 음악을 생성하지 않습니다.
+**생산성 앱인가요?**  
+저녁 메뉴를 정하는 데는 도움이 됩니다.
+
+**교육용 앱인가요?**  
+그런 카드도 있습니다.
+
+**순위는 실제 사용자 기준인가요?**  
+아닙니다. 다소 치열한 가상의 경쟁입니다.
+
+### 기술 스택 및 현재 버전
+
+- **프론트엔드:** TypeScript / TSX 기반 컴포넌트 UI
+- **콘텐츠:** `src/data/`에 포함된 로컬 데이터
+- **저장:** 브라우저 `localStorage`
+- **배포:** Lovable
+- **백엔드·로그인:** 별도 서버 및 회원가입 없음. 기본 실행에 API 키 불필요.
+
+닉네임, 언어·위키 설정, 호감도, 일부 게임 기록과 휴지통은 현재 브라우저에 저장됩니다. 기기 간 동기화는 없으며 브라우저 데이터를 삭제하면 기록도 사라집니다. 일부 진행 상태는 새로고침 시 초기화됩니다.
+
+게임 순위, 유저 수, 투표 수치는 오락용 가상 데이터입니다. 개발자에게 보내는 메시지는 브라우저에만 저장되며 실제로 전송되지 않습니다. 영어 모드에서도 일부 카드와 UI는 한국어로 표시됩니다.
+
+전생, 초능력, 유령 탐지는 오락용 콘텐츠입니다. BGM은 미리 준비된 추천으로 AI 음악을 생성하지 않습니다. 커피 후원 버튼은 현재 Buy Me a Coffee 일반 홈페이지로 연결됩니다.
 
 ---
-
-## English
-
-### Keep scrolling. Change what you scroll through.
-
-Still want to scroll, but tired of the noise in your timeline?
-
-Boomscroll is a web app that aims to turn mindless doomscrolling into **curiosity, intellectual play, and the occasional gloriously pointless laugh**. A science fact, a thought experiment, an unexpected meal roulette. Things to think about and things to relax with, all in the same feed.
-
-Not a classroom. Just a place to scroll until something makes you go, “Wait, that's actually interesting.”
-
-### Features
-
-| Feature | Description |
-| --- | --- |
-| Knowledge feed | Browse science, history, psychology, nature, technology, and language cards by category |
-| Intellectual playground | Quizzes, real-or-fake challenges, vocabulary, quotes, thought experiments, deductions, art, literature, and hieroglyphs |
-| Remember that one? | Previously seen facts return as quizzes. Wrong answers queue the related card again; correct answers remove that fact from quiz eligibility for the current session |
-| Ever-growing titles | Your user title gets increasingly exaggerated as you answer correctly |
-| Sensory mini-games | Reaction speed, pattern memory, sequential tapping, and Stroop challenges with playful taunts |
-| 24 Fun card types | Meal roulette, Magic 8 Ball, past-life animals, daily superpowers, BGM recommendations, ghost detection, excuse generators, and more |
-| Befriend the developer | Affinity levels unlock developer trivia, alongside preference quizzes, messages, and playful polls |
-| Scrolling milestones | Humorous achievement cards sprinkled through the feed |
-| Keyword wiki links | Choose Wikipedia or Namu Wiki for supported keywords, with an in-app viewer and a three-minute reminder |
-| Absurd nicknames | Three generated names total, including the first. Use the final chance and that name becomes yours automatically |
-| Korean / English mode | Switch with the language button on the right. Japanese is planned for a future update |
-| Card trash | View discarded cards and remove them from the trash list |
-
-### Current version notes
-
-- This is a frontend app with no separate account system or app server. Content is bundled in `src/data/`; no API keys are required for basic local use.
-- Nicknames, language and wiki preferences, affinity, some game records, and trash are stored in browser `localStorage`. There is no cross-device sync. Clearing browser data removes these records; some progress resets on refresh.
-- Game ranks, user counts, and Fun card poll numbers are **fictional, for entertainment**—not live user statistics.
-- Developer messages are currently saved only in the browser. They are not actually delivered to the developer.
-- English content and language switching are included, but some Fun cards, affinity labels, and in-app browser text remain in Korean.
-- Superpowers, past lives, and ghost detection are entertainment, not real analysis. BGM cards show predefined recommendations rather than generating AI music.
-- The coffee support button currently links to the generic Buy Me a Coffee homepage. To accept donations, replace the URL in `src/components/SupportCard.tsx` with the developer's personal page.
 
