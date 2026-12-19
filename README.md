@@ -8,7 +8,7 @@
 
 ## English
 
-You were going to scroll anyway. Might as well learn something.
+**You were going to scroll anyway.** Might as well learn something.
 
 Boomscroll is a web app for people who want intellectual stimulation but aren't particularly enthusiastic about putting their phones down.
 
