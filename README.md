@@ -8,7 +8,6 @@
 
 ## 한국어
 
-### 스크롤은 계속. 내용은 조금 다르게.
 
 손가락은 계속 내리고 싶은데, 타임라인의 소음에는 지쳤다면?
 
@@ -41,50 +40,6 @@ Boomscroll은 무의미한 둠스크롤링을 **호기심, 지적 유희, 그리
 - 개발자에게 보내는 메시지는 현재 브라우저에만 저장되며, 개발자에게 실제 전송되지 않습니다.
 - 영어 콘텐츠와 언어 전환이 포함되어 있지만, 일부 Fun 카드·호감도·앱 내 브라우저 문구는 한국어로 남아 있습니다.
 - 초능력, 전생, 유령 탐지 등은 실제 분석 기능이 아닌 오락용 콘텐츠입니다. BGM은 준비된 추천 결과를 보여주며 AI 음악을 생성하지 않습니다.
-- 커피 후원 버튼은 현재 Buy Me a Coffee 기본 주소를 가리킵니다. 실제 후원을 받으려면 `src/components/SupportCard.tsx`의 주소를 개발자 개인 페이지로 변경해야 합니다.
-
-### 로컬 실행
-
-저장소를 복제하거나 내려받은 뒤, 프로젝트 폴더에서 실행합니다. [Bun](https://bun.sh)이 필요합니다.
-
-```sh
-bun install
-bun run dev
-```
-
-브라우저에서 **http://localhost:8080**을 엽니다.
-
-| 명령 | 용도 |
-| --- | --- |
-| `bun run dev` | 개발 서버 |
-| `bun run build` | 배포용 파일 생성 (`dist/`) |
-| `bun run preview` | 생성한 배포 파일 로컬 확인 |
-| `bun run test --maxWorkers=2` | Vitest 테스트 실행 |
-| `bun run lint` | ESLint 검사 |
-
-### 기술 스택
-
-React 18 · TypeScript · Vite 5 · React Router 6 · Tailwind CSS 3 · shadcn/ui · Radix UI · Lucide · TanStack Query · Vitest
-
-### 프로젝트 구조
-
-```text
-src/
-├── components/   # 피드 카드, 미니게임, 설정, UI
-├── contexts/     # 언어와 위키 출처 설정
-├── data/         # 한국어·영어 콘텐츠
-├── hooks/        # 호감도, 퀴즈 재등장, Fun 카드, 휴지통
-├── lib/          # 공통 유틸리티와 가상 랭킹
-├── pages/        # 피드, 휴지통, 404 화면
-└── test/         # 테스트와 테스트 설정
-public/           # 전구 파비콘 등 정적 파일
-```
-
-### 배포 및 기여
-
-`bun run build` 후 생성되는 `dist/`를 정적 웹 호스팅에 배포할 수 있습니다. React Router를 사용하므로 `/trash` 같은 경로를 직접 열 때도 `index.html`을 제공하는 SPA fallback 설정이 필요합니다.
-
-버그, 콘텐츠 오류, 번역 개선, 재미있는 카드 아이디어는 이 저장소의 Issues 또는 Pull Request로 제안해 주세요. 지적 유희의 톤을 지켜주세요. 가르치기보다는 호기심을 자극하는 방향을 좋아합니다.
 
 ---
 
@@ -125,45 +80,3 @@ Not a classroom. Just a place to scroll until something makes you go, “Wait, t
 - Superpowers, past lives, and ghost detection are entertainment, not real analysis. BGM cards show predefined recommendations rather than generating AI music.
 - The coffee support button currently links to the generic Buy Me a Coffee homepage. To accept donations, replace the URL in `src/components/SupportCard.tsx` with the developer's personal page.
 
-### Run locally
-
-Clone or download this repository, then run the following in the project directory. Requires [Bun](https://bun.sh).
-
-```sh
-bun install
-bun run dev
-```
-
-Open **http://localhost:8080** in your browser.
-
-| Command | Purpose |
-| --- | --- |
-| `bun run dev` | Start the development server |
-| `bun run build` | Generate production files in `dist/` |
-| `bun run preview` | Preview the production output locally |
-| `bun run test --maxWorkers=2` | Run Vitest tests |
-| `bun run lint` | Run ESLint |
-
-### Tech stack
-
-React 18 · TypeScript · Vite 5 · React Router 6 · Tailwind CSS 3 · shadcn/ui · Radix UI · Lucide · TanStack Query · Vitest
-
-### Project structure
-
-```text
-src/
-├── components/   # Feed cards, mini-games, settings, UI
-├── contexts/     # Language and wiki source preferences
-├── data/         # Korean and English content
-├── hooks/        # Affinity, returning quizzes, Fun cards, trash
-├── lib/          # Shared utilities and fictional rankings
-├── pages/        # Feed, trash, and 404 screens
-└── test/         # Tests and test setup
-public/           # Static files, including the lightbulb favicon
-```
-
-### Deployment and contributions
-
-Run `bun run build` and deploy the generated `dist/` directory to a static web host. Because the app uses React Router, configure an SPA fallback to `index.html` so direct visits to paths such as `/trash` work.
-
-Bug reports, factual corrections, translation improvements, and ridiculous card ideas are welcome through this repository's Issues or Pull Requests. Keep the tone playful: spark curiosity rather than lecture.
